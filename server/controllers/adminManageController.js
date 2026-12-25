@@ -209,6 +209,7 @@ const getAdminUsers = async (req, res) => {
         name: u.name,
         email: u.email,
         role: u.role,
+        blocked: Boolean(u.blocked),
         createdAt: u.createdAt,
         bookings: byUser.get(String(u._id))?.bookings || 0,
         spent: byUser.get(String(u._id))?.spent || 0,
@@ -234,20 +235,50 @@ const setUserRole = async (req, res) => {
       return res.status(400).json({ success: false, message: "Role must be user or admin." });
     }
 
-    // Stops an admin locking everyone out by removing their own access
-    if (String(userId) === String(req.user.userId) && role !== "admin") {
-      return res.status(400).json({ success: false, message: "You cannot remove your own admin access." });
+    // Stops a super admin locking everyone out by changing their own access
+    if (String(userId) === String(req.user.userId)) {
+      return res.status(400).json({ success: false, message: "You cannot change your own role." });
     }
 
-    const user = await User.findByIdAndUpdate(userId, { role }, { new: true }).lean();
+    // super admins are made on the server only (scripts/makeAdmin.js --super), never from the website
+    const user = await User.findOneAndUpdate({ _id: userId, role: { $ne: "super_admin" } }, { role }, { new: true }).lean();
 
-    if (!user) return res.status(404).json({ success: false, message: "User not found." });
+    if (!user) return res.status(404).json({ success: false, message: "User not found, or a super admin, whose role cannot be changed here." });
 
     return res.status(200).json({ success: true, message: `${user.name} is now ${user.role}.`, data: { id: user._id, name: user.name, email: user.email, role: user.role } });
   } catch (error) {
     console.error("Admin Role Error:", error.message);
 
     return res.status(500).json({ success: false, message: "Failed to change the role." });
+  }
+};
+
+// PATCH /api/admin/users/:userId/block  body: { blocked: true | false }
+const setUserBlocked = async (req, res) => {
+  try {
+    const { userId } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(userId)) {
+      return res.status(400).json({ success: false, message: "Invalid user ID." });
+    }
+
+    if (typeof req.body?.blocked !== "boolean") {
+      return res.status(400).json({ success: false, message: "Say whether the account is blocked or not." });
+    }
+
+    if (String(userId) === String(req.user.userId)) {
+      return res.status(400).json({ success: false, message: "You cannot block your own account." });
+    }
+
+    const user = await User.findOneAndUpdate({ _id: userId, role: { $ne: "super_admin" } }, { blocked: req.body.blocked }, { new: true }).lean();
+
+    if (!user) return res.status(404).json({ success: false, message: "User not found, or a super admin, who cannot be blocked here." });
+
+    return res.status(200).json({ success: true, message: `${user.name} is ${user.blocked ? "blocked" : "unblocked"}.`, data: { id: user._id, blocked: user.blocked } });
+  } catch (error) {
+    console.error("Admin Block Error:", error.message);
+
+    return res.status(500).json({ success: false, message: "Failed to update the account." });
   }
 };
 
@@ -296,6 +327,7 @@ module.exports = {
   adminCancelBooking,
   getAdminUsers,
   setUserRole,
+  setUserBlocked,
   getRevenueSeries,
   bookingsToCsv,
   csvCell,

@@ -275,7 +275,7 @@ const Navbar = () => {
               )}
 
               {/* Mobile Admin */}
-              {user?.role === 'admin' && (
+              {['admin', 'super_admin'].includes(user?.role) && (
               <li className="mobile-only-action">
                 <Link
                   to="/admin"
@@ -340,7 +340,7 @@ const Navbar = () => {
             <div className="nav-actions">
 
               {/* Admin (visible to admins only) */}
-              {user?.role === 'admin' && (
+              {['admin', 'super_admin'].includes(user?.role) && (
                 <Link
                   to="/admin"
                   className="btn btn-admin"

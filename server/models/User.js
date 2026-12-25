@@ -28,8 +28,14 @@ const userSchema = new mongoose.Schema(
 
     role: {
       type: String,
-      enum: ["user", "admin"],
+      enum: ["user", "admin", "super_admin"],
       default: "user",
+    },
+
+    // a blocked account cannot log in, and its login tokens stop working at once
+    blocked: {
+      type: Boolean,
+      default: false,
     },
   },
   {

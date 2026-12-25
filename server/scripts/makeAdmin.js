@@ -2,6 +2,7 @@
  * Gives an existing account admin rights (or removes them).
  *
  *   node scripts/makeAdmin.js you@example.com          -> make admin
+ *   node scripts/makeAdmin.js you@example.com --super  -> make super admin (can make and remove admins, block users)
  *   node scripts/makeAdmin.js you@example.com --remove -> back to a normal user
  *
  * The person must log out and back in afterwards, because the role is stored
@@ -17,7 +18,7 @@ const run = async () => {
   const remove = process.argv.includes("--remove");
 
   if (!email) {
-    console.error("Usage: node scripts/makeAdmin.js <email> [--remove]");
+    console.error("Usage: node scripts/makeAdmin.js <email> [--super|--remove]");
     process.exit(1);
   }
 
@@ -25,7 +26,7 @@ const run = async () => {
 
   const user = await User.findOneAndUpdate(
     { email },
-    { $set: { role: remove ? "user" : "admin" } },
+    { $set: { role: remove ? "user" : process.argv.includes("--super") ? "super_admin" : "admin" } },
     { new: true },
   );
 

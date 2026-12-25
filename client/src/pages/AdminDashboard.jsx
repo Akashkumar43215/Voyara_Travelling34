@@ -45,7 +45,8 @@ const AdminDashboard = () => {
   const [error, setError] = useState("");
   const [tab, setTab] = useState("overview");
 
-  const isAdmin = user?.role === "admin";
+  const isAdmin = ["admin", "super_admin"].includes(user?.role);
+  const isSuper = user?.role === "super_admin";
 
   useEffect(() => {
     // Wait until the saved login has been checked, or a refresh bounces admins to the login page
@@ -253,7 +254,7 @@ const AdminDashboard = () => {
       )}
 
       <nav className="admin-tabs" role="tablist" aria-label={tx("Admin sections")}>
-        {[["overview", "Overview"], ["trips", "Trips"], ["planner", "Route setup"], ["bookings", "Bookings"], ["travelers", "Travelers"]].map(([id, label]) => (
+        {[["overview", "Overview"], ["trips", "Trips"], ["planner", "Route setup"], ["bookings", "Bookings"], ["travelers", "Travelers"], ...(isSuper ? [["accounts", "Accounts"]] : [])].map(([id, label]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? "active" : ""} onClick={() => setTab(id)}>
             {tx(label)}
             {id === "overview" && unreadMessages > 0 && <span className="admin-tab-dot" aria-label={`${unreadMessages} unread messages`} />}
@@ -264,6 +265,8 @@ const AdminDashboard = () => {
       {tab === "bookings" && <BookingsManager onChanged={loadDashboard} />}
 
       {tab === "travelers" && <TravelersPanel />}
+
+      {tab === "accounts" && isSuper && <TravelersPanel manage />}
 
       {tab === "trips" && <TripsPanel />}
 

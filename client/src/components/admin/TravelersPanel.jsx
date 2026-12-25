@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Search, ShieldCheck, ShieldOff } from "lucide-react";
-import { getAdminUsers, setUserRole } from "../../services/api";
+import { Ban, CircleCheck, Search, ShieldCheck, ShieldOff } from "lucide-react";
+import { getAdminUsers, setUserBlocked, setUserRole } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 import { useLanguage } from "../../context/LanguageContext";
 
@@ -15,7 +15,8 @@ const initials = (name) =>
     .map((part) => part[0]?.toUpperCase() || "")
     .join("");
 
-const TravelersPanel = () => {
+/** `manage` (super admins only): the same list with the buttons that make admins and block accounts. */
+const TravelersPanel = ({ manage = false }) => {
   const { t: tx } = useLanguage();
 
   const { user: me } = useAuth();
@@ -65,13 +66,31 @@ const TravelersPanel = () => {
     }
   };
 
+  const block = async (u) => {
+    const blocked = !u.blocked;
+
+    if (!window.confirm(`${blocked ? "Block" : "Unblock"} ${u.name}?`)) return;
+
+    try {
+      setBusyId(u.id);
+      setError("");
+      const res = await setUserBlocked(u.id, blocked);
+      setNotice(res.message);
+      setUsers((list) => list.map((x) => (x.id === u.id ? { ...x, blocked } : x)));
+    } catch (err) {
+      setError(err.response?.data?.message || tx("Could not update the account."));
+    } finally {
+      setBusyId("");
+    }
+  };
+
   return (
     <div className="voyara-admin-card admin-manager">
       <div className="voyara-admin-card-header">
         <div>
-          <span className="voyara-admin-card-label">{tx("TRAVELERS")}</span>
-          <h2>{tx("Registered users")}</h2>
-          <p>{tx("Most recent 100. Admin changes apply immediately.")}</p>
+          <span className="voyara-admin-card-label">{manage ? tx("SUPER ADMIN") : tx("TRAVELERS")}</span>
+          <h2>{manage ? tx("Accounts") : tx("Registered users")}</h2>
+          <p>{manage ? tx("Make or remove admins and block accounts. Changes apply immediately.") : tx("Most recent 100. Admin changes apply immediately.")}</p>
         </div>
       </div>
 
@@ -115,11 +134,21 @@ const TravelersPanel = () => {
                   <span>{tx("paid")}</span>
                 </div>
 
-                <span className={`admin-role admin-role-${u.role}`}>{u.role}</span>
+                <div className="admin-badges">
+                  <span className={`admin-role admin-role-${u.role}`}>{u.role.replace("_", " ")}</span>
+                  {u.blocked && <span className="admin-role admin-role-blocked">{tx("Blocked")}</span>}
+                </div>
 
-                <button type="button" className="admin-row-action" disabled={isMe || busyId === u.id} onClick={() => toggle(u)} title={isMe ? tx("You cannot change your own role") : undefined}>
-                  {u.role === "admin" ? <><ShieldOff size={15} /> {tx("Remove admin")}</> : <><ShieldCheck size={15} /> {tx("Make admin")}</>}
-                </button>
+                {manage && u.role !== "super_admin" && (
+                  <div className="admin-user-actions">
+                    <button type="button" className="admin-row-action" disabled={isMe || busyId === u.id} onClick={() => toggle(u)} title={isMe ? tx("You cannot change your own role") : undefined}>
+                      {u.role === "admin" ? <><ShieldOff size={15} /> {tx("Remove admin")}</> : <><ShieldCheck size={15} /> {tx("Make admin")}</>}
+                    </button>
+                    <button type="button" className="admin-row-action" disabled={isMe || busyId === u.id} onClick={() => block(u)}>
+                      {u.blocked ? <><CircleCheck size={15} /> {tx("Unblock")}</> : <><Ban size={15} /> {tx("Block")}</>}
+                    </button>
+                  </div>
+                )}
               </li>
             );
           })}

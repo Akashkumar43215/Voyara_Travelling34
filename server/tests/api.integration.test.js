@@ -239,7 +239,9 @@ test("API integration", { skip }, async (t) => {
     const users = await call("GET", "/api/admin/users", null, admin);
     assert.ok(users.json.data.every((u) => u.password === undefined));
     assert.ok(users.json.data.find((u) => u.email === "bob@example.com").bookings > 0);
-    assert.equal((await call("PATCH", `/api/admin/users/${ann.id}/role`, { role: "user" }, admin)).status, 400, "cannot demote yourself");
+    assert.equal((await call("PATCH", `/api/admin/users/${bob.id}/role`, { role: "admin" }, admin)).status, 403, "only a super admin changes roles");
+    await User.updateOne({ _id: ann.id }, { role: "super_admin" });
+    assert.equal((await call("PATCH", `/api/admin/users/${ann.id}/role`, { role: "user" }, admin)).status, 400, "cannot change your own role");
     assert.equal((await call("PATCH", `/api/admin/users/${bob.id}/role`, { role: "superuser" }, admin)).status, 400);
     assert.equal((await call("PATCH", `/api/admin/users/${bob.id}/role`, { role: "admin" }, admin)).json.data.role, "admin");
     assert.equal((await call("PATCH", `/api/admin/users/${bob.id}/role`, { role: "user" }, admin)).json.data.role, "user");

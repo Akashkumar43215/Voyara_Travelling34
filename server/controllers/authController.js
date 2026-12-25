@@ -142,6 +142,13 @@ const loginUser = async (req, res) => {
       });
     }
 
+    if (user.blocked) {
+      return res.status(403).json({
+        success: false,
+        message: "This account is blocked. Please contact support.",
+      });
+    }
+
     // Create JWT
     const token = jwt.sign(
       {

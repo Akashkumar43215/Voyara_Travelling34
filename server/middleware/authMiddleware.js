@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
-const protect = (req, res, next) => {
+const protect = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
@@ -22,13 +22,25 @@ const protect = (req, res, next) => {
       process.env.JWT_SECRET
     );
 
-    // Store authenticated user information
+    // The role and the blocked flag are read from the database, so blocking someone or
+    // changing their role works immediately, not when their token (up to 7 days) runs out.
+    const account = await User.findById(decoded.userId).select("role blocked").lean();
+
+    if (!account) throw new Error("account no longer exists");
+
+    if (account.blocked) {
+      return res.status(403).json({
+        success: false,
+        message: "This account is blocked. Please contact support.",
+      });
+    }
+
     req.user = {
       userId: decoded.userId,
-      role: decoded.role,
+      role: account.role,
     };
 
-    next();
+    return next();
   } catch (error) {
     console.error("JWT Authentication Error:", error.message);
 
@@ -70,9 +82,9 @@ const adminOnly = async (req, res, next) => {
   }
 
   try {
-    const account = await User.findById(req.user.userId).select("role").lean();
+    const account = await User.findById(req.user.userId).select("role blocked").lean();
 
-    if (!account || account.role !== "admin") {
+    if (!account || account.blocked || !["admin", "super_admin"].includes(account.role)) {
       return res.status(403).json({
         success: false,
         message: "Admin access required.",
@@ -92,8 +104,32 @@ const adminOnly = async (req, res, next) => {
   }
 };
 
+// Only a super admin: the one who decides who the admins are and who is blocked.
+const superAdminOnly = async (req, res, next) => {
+  try {
+    const account = req.user && (await User.findById(req.user.userId).select("role blocked").lean());
+
+    if (!account || account.blocked || account.role !== "super_admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Super admin access required.",
+      });
+    }
+
+    return next();
+  } catch (error) {
+    console.error("Super admin check error:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Could not verify super admin access.",
+    });
+  }
+};
+
 module.exports = {
   protect,
   optionalAuth,
   adminOnly,
+  superAdminOnly,
 };

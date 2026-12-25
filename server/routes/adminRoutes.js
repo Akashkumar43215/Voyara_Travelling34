@@ -10,6 +10,7 @@ const {
   adminCancelBooking,
   getAdminUsers,
   setUserRole,
+  setUserBlocked,
   getRevenueSeries,
 } = require("../controllers/adminManageController");
 
@@ -19,6 +20,7 @@ const { driveBetween, getAdminSetup, saveSetup } = require("../controllers/plann
 const {
   protect,
   adminOnly,
+  superAdminOnly,
 } = require("../middleware/authMiddleware");
 
 const router = express.Router();
@@ -60,6 +62,7 @@ router.post("/planner/drive", protect, adminOnly, driveBetween);
 router.get("/planner/:stateSlug", protect, adminOnly, getAdminSetup);
 router.put("/planner/:stateSlug", protect, adminOnly, saveSetup);
 router.get("/users", protect, adminOnly, getAdminUsers);
-router.patch("/users/:userId/role", protect, adminOnly, setUserRole);
+router.patch("/users/:userId/role", protect, superAdminOnly, setUserRole);
+router.patch("/users/:userId/block", protect, superAdminOnly, setUserBlocked);
 
 module.exports = router;

@@ -36,7 +36,7 @@ const cloudinaryReady = () =>
 const isAdminUser = async (userId) => {
   const account = await User.findById(userId).select("role").lean();
 
-  return account?.role === "admin";
+  return ["admin", "super_admin"].includes(account?.role);
 };
 
 /** What the website sees: counts and photo links, never the list of who voted. */

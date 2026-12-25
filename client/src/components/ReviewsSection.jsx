@@ -452,7 +452,7 @@ const ReviewsSection = ({ itemType, itemId }) => {
                     })}
                   </time>
 
-                  {(mine || user?.role === "admin") && (
+                  {(mine || ["admin", "super_admin"].includes(user?.role)) && (
                     <button
                       type="button"
                       className="review-delete"

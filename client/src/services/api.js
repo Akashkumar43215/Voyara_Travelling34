@@ -552,6 +552,12 @@ export const setUserRole = async (userId, role) => {
   return response.data;
 };
 
+export const setUserBlocked = async (userId, blocked) => {
+  const response = await api.patch(`/admin/users/${userId}/block`, { blocked }, { headers: authHeaders() });
+
+  return response.data;
+};
+
 export const getRevenueSeries = async (range = "30d") => {
   const response = await api.get("/admin/revenue", { params: { range }, headers: authHeaders() });
 
