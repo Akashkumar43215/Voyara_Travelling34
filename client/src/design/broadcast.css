@@ -1,0 +1,188 @@
+/* ======================================================
+   VOYARA "Red Broadcast" theme (content first, flat, Roboto, red used sparingly).
+   Loaded after airbnb.css. Remove the import in main.jsx (and the Roboto font link) to revert.
+
+   Red (#FF0000) is only for the logo mark, the scroll progress bar, live/required badges and errors.
+   Main actions are near-black pills; links are blue; everything else is white, grey and thumbnails.
+   ====================================================== */
+
+:root {
+  --b-red: #ff0000; --b-red-hover: #cc0000; --b-link: #065fd4;
+  --b-ink: #0f0f0f; --b-gray: #606060; --b-surface: #f2f2f2; --b-line: #e5e5e5;
+  --b-ok: #2ba640; --b-warn: #fb8c00;
+  --b-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --b-shadow-2: 0 4px 32px rgba(0, 0, 0, 0.1);
+  --b-shadow-3: 0 8px 40px rgba(0, 0, 0, 0.2);
+
+  --v-rausch: #0f0f0f; --v-rausch-active: #272727; --v-rausch-disabled: #cfcfcf;
+  --v-error: #ff0000; --v-hairline: #e5e5e5; --v-hairline-soft: #e5e5e5; --v-shadow-one: var(--b-shadow-1);
+  --v-paper: #ffffff; --v-ink: #0f0f0f; --v-sand: #e5e5e5;
+  --v-teal: #0f0f0f; --v-teal-deep: #272727; --v-teal-soft: #f2f2f2;
+  --v-marigold: #0f0f0f; --v-indigo: #065fd4; --v-danger: #ff0000; --v-ok: #2ba640;
+
+  --v-font-ui: "Roboto", "Noto Sans Devanagari", "Noto Sans Oriya", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --v-font-display: var(--v-font-ui);
+  --v-radius-ctl: 9999px; --v-radius-plate: 12px; --v-arch: 12px;
+  --v-shadow-float: var(--b-shadow-2); --v-line: 1px solid var(--b-line);
+
+  --mmt-blue: #0f0f0f; --mmt-blue-dark: #272727; --mmt-gradient: linear-gradient(0deg, #0f0f0f, #0f0f0f);
+  --mmt-orange: #fb8c00; --mmt-green: #2ba640; --mmt-red: #ff0000;
+  --primary: #0f0f0f; --primary-dark: #272727; --primary-light: #f2f2f2;
+  --accent: #065fd4; --accent-light: #e8f0fe; --secondary: #606060; --secondary-light: #f2f2f2;
+  --gold: #0f0f0f; --gold-light: #0f0f0f;
+  --page-bg: #ffffff; --bg-main: #ffffff; --bg-card: #ffffff; --bg-subtle: #f2f2f2; --bg-dark: #0f0f0f;
+  --ink: #0f0f0f; --text-main: #0f0f0f; --text-muted: #606060; --text-light: #606060;
+  --border: #e5e5e5; --border-focus: #0f0f0f; --card-border: transparent;
+  --hero-from: #0f0f0f; --hero-to: #272727;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 12px; --card-radius: 12px;
+  --shadow-card: none; --shadow-card-hover: none; --card-shadow: none;
+}
+
+:root[data-theme="dark"] {
+  --b-ink: #f1f1f1; --b-gray: #aaaaaa; --b-surface: #272727; --b-line: #3f3f3f; --b-link: #3ea6ff;
+  --b-shadow-1: 0 0 0 1px rgba(255, 255, 255, 0.05); --b-shadow-2: 0 0 0 1px rgba(255, 255, 255, 0.05); --b-shadow-3: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --v-rausch: #f1f1f1; --v-rausch-active: #d9d9d9; --v-rausch-disabled: #4a4a4a;
+  --v-hairline: #3f3f3f; --v-hairline-soft: #3f3f3f;
+  --v-paper: #0f0f0f; --v-ink: #f1f1f1; --v-sand: #3f3f3f;
+  --v-teal: #f1f1f1; --v-teal-deep: #d9d9d9; --v-teal-soft: #272727; --v-indigo: #3ea6ff;
+  --mmt-blue: #f1f1f1; --mmt-blue-dark: #d9d9d9; --mmt-gradient: linear-gradient(0deg, #f1f1f1, #f1f1f1);
+  --primary: #f1f1f1; --primary-dark: #d9d9d9; --primary-light: #272727;
+  --accent: #3ea6ff; --accent-light: #1c2a3a; --secondary: #aaaaaa; --secondary-light: #272727;
+  --page-bg: #0f0f0f; --bg-main: #0f0f0f; --bg-card: #0f0f0f; --bg-subtle: #272727; --bg-dark: #000000;
+  --ink: #f1f1f1; --text-main: #f1f1f1; --text-muted: #aaaaaa; --text-light: #aaaaaa;
+  --border: #3f3f3f; --border-focus: #f1f1f1; --card-border: transparent;
+  --hero-from: #000000; --hero-to: #1a1a1a;
+}
+
+/* ---------- Type: Roboto, compact (14px UI) ---------- */
+body { font-family: var(--v-font-ui); font-size: 14px; line-height: 20px; }
+h1, h2, h3, .section-title, .hero-title, .page-hero-title { font-family: var(--v-font-ui); letter-spacing: 0; font-variation-settings: normal; }
+h1, .page-hero-title { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.25; font-weight: 700; }
+h2, .section-title { font-size: 1.25rem; line-height: 28px; font-weight: 500; }
+h3 { font-size: 1rem; line-height: 24px; font-weight: 500; }
+.section-tag, .label, label { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.02em; }
+code, pre { font-family: "Roboto Mono", ui-monospace, monospace; }
+a { color: var(--b-link); }
+
+/* ---------- Top bar: 56px, white, flat; shadow level 1 ---------- */
+.navbar-wrapper, .navbar-wrapper.on-hero { background: var(--bg-main); backdrop-filter: none; border-bottom: 1px solid var(--b-line); box-shadow: var(--b-shadow-1); }
+.navbar { min-height: 56px; }
+.nav-brand { color: var(--b-ink); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.nav-brand-logo { background: var(--b-red); border-radius: 8px; }
+.nav-brand-sub { color: var(--b-gray); }
+.navbar-wrapper .nav-link { box-shadow: none !important; transform: none !important; background: transparent; border: 0; border-radius: 9999px; color: var(--b-ink); font-size: 14px; font-weight: 500; padding: 8px 14px; }
+.navbar-wrapper .nav-link:hover { background: var(--b-surface); color: var(--b-ink); }
+.navbar-wrapper .nav-link.active { background: var(--b-surface); color: var(--b-ink); font-weight: 700; }
+.navbar-wrapper .nav-link::after, .navbar-wrapper .nav-link.active::after { display: none; }
+.navbar-wrapper .nav-link svg { color: var(--b-gray); }
+
+/* ---------- Buttons: near-black pills, 36-40px ---------- */
+.btn, .navbar-wrapper .nav-actions .btn-primary, .navbar-wrapper .nav-actions a.btn-primary:first-of-type {
+  border-radius: 9999px; font-size: 14px; font-weight: 500; min-height: 36px; padding: 8px 16px; transform: none !important;
+}
+.btn-primary, .navbar-wrapper .nav-actions .btn-primary, .search-btn, .payment-confirm-btn, .addon-continue, .continue-places-btn {
+  background: var(--b-ink) !important; color: var(--bg-main) !important; border: 0; box-shadow: none !important;
+}
+.btn-primary:hover, .navbar-wrapper .nav-actions .btn-primary:hover, .search-btn:hover, .payment-confirm-btn:hover, .addon-continue:hover, .continue-places-btn:hover {
+  background: #272727 !important; transform: none !important; box-shadow: none !important;
+}
+:root[data-theme="dark"] .btn-primary:hover, :root[data-theme="dark"] .search-btn:hover { background: #d9d9d9 !important; }
+.btn-primary:disabled, .btn-primary[disabled] { background: var(--b-surface) !important; color: var(--b-gray) !important; }
+.btn-secondary, .btn-outline, .btn-admin { background: transparent; color: var(--b-ink); border: 1px solid var(--b-line); box-shadow: none; }
+.btn-secondary:hover, .btn-outline:hover, .btn-admin:hover { background: var(--b-surface); }
+.btn-danger, .btn-cancel { background: var(--b-red); color: #fff; }
+
+/* ---------- Inputs ---------- */
+input, select, textarea { border: 1px solid var(--b-line); background: var(--bg-card); color: var(--b-ink); font-size: 14px; border-radius: 8px; }
+input:not([type="checkbox"]):not([type="radio"]), select { min-height: 40px; }
+input:focus, select:focus, textarea:focus { border-color: var(--b-ink); box-shadow: none; }
+input[type="checkbox"] { accent-color: var(--b-link); width: 18px; height: 18px; }
+
+/* ---------- Chips: grey pills, black when selected ---------- */
+.tp-chip, .region-pills button, .mmt-tab, .tab, .hd-tabs button, .admin-tabs button, .tp-picks button {
+  border: 0; border-radius: 9999px; background: var(--b-surface); color: var(--b-ink); font-size: 14px; font-weight: 500; padding: 8px 12px;
+  box-shadow: none; transition: background 0.15s ease;
+}
+.tp-chip:hover, .region-pills button:hover, .mmt-tab:hover, .tab:hover, .admin-tabs button:hover { background: #e5e5e5; }
+:root[data-theme="dark"] .tp-chip:hover, :root[data-theme="dark"] .region-pills button:hover, :root[data-theme="dark"] .admin-tabs button:hover { background: #3f3f3f; }
+.tp-chip[aria-pressed="true"], .region-pills .active, .mmt-tab.active, .tab.active, .hd-tabs .active, .admin-tabs button.active {
+  background: var(--b-ink); color: var(--bg-main); border-color: transparent; box-shadow: none;
+}
+.admin-tabs { background: transparent; border: 0; box-shadow: none; padding: 0; gap: 12px; }
+.admin-tabs button { font-weight: 500; }
+
+/* ---------- Cards: flat, thumbnails carry the page (12px, 16:9 where it is a photo) ---------- */
+.card, .hotel-card, .hs-offer, .feature-box, .place-card, .hd-similar-card, .stay-card, .addon-card, .tp-card {
+  background: transparent; border: 0; border-radius: 12px; box-shadow: none; transform: none;
+}
+.card:hover, .hotel-card:hover, .hd-similar-card:hover, .stay-card:hover, .addon-card:hover, .mmt-dest-card:hover { box-shadow: none; transform: none; }
+.tp-card, .place-info-card, .payment-card, .payment-summary-card, .dates-form-card, .voyara-admin-card { background: var(--bg-card); border: 1px solid var(--b-line); border-radius: 12px; box-shadow: none; }
+.card-media, .place-image-wrapper, .hotel-card-image, .hs-dest, .mmt-dest-card, .tp-hotel img, .place-details-hero-image { border-radius: 12px; overflow: hidden; }
+.card-badge, .card-tag, .hotel-type-tag, .tag { background: rgba(0, 0, 0, 0.6); color: #fff; border-radius: 4px; font-size: 12px; font-weight: 500; padding: 4px 8px; }
+.place-details-tag { border-radius: 9999px; background: var(--b-surface); color: var(--b-ink); }
+
+/* ---------- Elevation: flat page, menus and dialogs lifted ---------- */
+dialog, .tp-drawer, .modal, .dropdown, .nav-dropdown, [role="menu"], [role="dialog"] { box-shadow: var(--b-shadow-3); }
+.tp-confirm { border-radius: 8px; }
+
+/* ---------- Red, sparingly: progress bar, required, errors ---------- */
+.scroll-progress span { background: var(--b-red); }
+.tp-need em, .tp-error, .error, .form-error, .field-error { color: var(--b-red); }
+.tp-warning { border-left: 3px solid var(--b-warn); background: transparent; }
+.tp-load::-webkit-meter-optimum-value { background: var(--b-red); }
+.tp-load::-moz-meter-bar { background: var(--b-red); }
+.verified, .good { color: var(--b-ok); }
+
+/* ---------- Hero and footer: ink, quiet ---------- */
+.hero, .page-hero, .page-hero-card { background-image: linear-gradient(160deg, #0f0f0f, #272727); }
+.footer { background: var(--b-surface); border-top: 0; }
+:root[data-theme="dark"] .footer { background: #181818; }
+
+/* ---------- Trip planner: day cards and totals ---------- */
+.tp-day-no { background: var(--b-red); color: #fff; border-radius: 2px; }
+.tp-route-card[aria-pressed="true"] { border-color: var(--b-ink); }
+.tp-quote { border: 1px solid var(--b-line); }
+.tp-quote .tp-quote-total dd { color: var(--b-ink); }
+.floating-bubbles span { border-color: color-mix(in srgb, var(--b-red) 30%, white); box-shadow: 0 0 14px rgba(255, 0, 0, 0.1); }
+
+/* ---------- Fixes for places that assumed a dark hero behind the bar ---------- */
+.navbar-wrapper .nav-link { width: auto; min-width: 0; overflow: visible; white-space: nowrap; }
+.navbar-wrapper.on-hero .nav-brand, .navbar-wrapper.on-hero .nav-link, .navbar-wrapper.on-hero .nav-toggle { color: var(--b-ink); }
+.navbar-wrapper .theme-toggle, .navbar-wrapper .lang-btn, .navbar-wrapper .lang-menu button { color: var(--b-ink); background: var(--b-surface); border: 0; box-shadow: none; }
+.mmt-tab span, .mmt-tab svg { color: inherit; }
+
+/* ---------- Hero tab pills, Register button, and the dark theme's own rules that out-rank the above ---------- */
+.hero .mmt-tab, .hero .mmt-tab span { color: var(--b-ink); }
+.hero .mmt-tab { background: rgba(255, 255, 255, 0.92); }
+.hero .mmt-tab.active, .hero .mmt-tab.active span { background: var(--b-ink); color: #fff; }
+.hero .mmt-tab::after, .hero .mmt-tab.active::after { display: none; }
+.navbar-wrapper .nav-actions a.btn-primary.nav-guest-btn:first-of-type { background: transparent !important; color: var(--b-link) !important; border: 1px solid var(--b-line); box-shadow: none !important; }
+:root[data-theme="dark"] .btn-primary, :root[data-theme="dark"] .search-btn, :root[data-theme="dark"] .navbar-wrapper .nav-actions .btn-primary { background: #f1f1f1 !important; color: #0f0f0f !important; }
+:root[data-theme="dark"] .navbar-wrapper .nav-actions a.btn-primary.nav-guest-btn:first-of-type { background: transparent !important; color: var(--b-link) !important; }
+:root[data-theme="dark"] .navbar-wrapper, :root[data-theme="dark"] .navbar-wrapper.on-hero { background: #0f0f0f; border-bottom-color: #272727; }
+:root[data-theme="dark"] .navbar-wrapper .nav-link { background: transparent; color: #f1f1f1; box-shadow: none; }
+:root[data-theme="dark"] .navbar-wrapper .nav-link:hover, :root[data-theme="dark"] .navbar-wrapper .nav-link.active { background: #272727; }
+:root[data-theme="dark"] .navbar-wrapper .nav-brand, :root[data-theme="dark"] .navbar-wrapper.on-hero .nav-link, :root[data-theme="dark"] .navbar-wrapper.on-hero .nav-brand { color: #f1f1f1; }
+:root[data-theme="dark"] .hero .mmt-tab { background: rgba(39, 39, 39, 0.9); color: #f1f1f1; }
+:root[data-theme="dark"] .hero .mmt-tab span { color: #f1f1f1; }
+:root[data-theme="dark"] .hero .mmt-tab.active, :root[data-theme="dark"] .hero .mmt-tab.active span { background: #f1f1f1; color: #0f0f0f; }
+
+/* hero tab + search button final fixes: labels never get their own background */
+.hero .mmt-tab span, .hero .mmt-tab svg { background: transparent !important; }
+.hero .mmt-tab { background: rgba(255,255,255,0.92) !important; color: #0f0f0f !important; }
+.hero .mmt-tab span, .hero .mmt-tab svg { color: #0f0f0f !important; }
+.hero .mmt-tab.active { background: #0f0f0f !important; }
+.hero .mmt-tab.active span, .hero .mmt-tab.active svg { color: #fff !important; }
+:root[data-theme="dark"] .hero .mmt-tab { background: rgba(39,39,39,0.9) !important; }
+:root[data-theme="dark"] .hero .mmt-tab span, :root[data-theme="dark"] .hero .mmt-tab svg { color: #f1f1f1 !important; }
+:root[data-theme="dark"] .hero .mmt-tab.active { background: #f1f1f1 !important; }
+:root[data-theme="dark"] .hero .mmt-tab.active span, :root[data-theme="dark"] .hero .mmt-tab.active svg { color: #0f0f0f !important; }
+:root[data-theme="dark"] .search-btn, :root[data-theme="dark"] .search-btn * { color: #0f0f0f !important; }
+:root[data-theme="dark"] .hero-photo .search-btn { background: #f1f1f1 !important; color: #0f0f0f !important; box-shadow: none; }
+
+/* leftovers: announcement bar, assistant button, button glow -> neutral */
+.announce { background: #0f0f0f !important; }
+.assistant-fab { background: #0f0f0f !important; color: #fff !important; box-shadow: var(--b-shadow-2) !important; }
+:root[data-theme="dark"] .assistant-fab { background: #f1f1f1 !important; color: #0f0f0f !important; }
+.btn-primary, .search-btn, .auth-submit-btn { box-shadow: none !important; }
+.auth-icon, .auth-card-icon { background: var(--b-surface) !important; color: var(--b-ink) !important; }

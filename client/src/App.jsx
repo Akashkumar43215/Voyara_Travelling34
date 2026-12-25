@@ -13,6 +13,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import ScrollProgress from "./components/ScrollProgress";
 import AssistantWidget from "./components/AssistantWidget";
 import useScrollReveal from "./hooks/useScrollReveal";
+import FloatingBubbles from "./components/FloatingBubbles";
 import { AuthProvider } from "./context/AuthContext";
 
 // The home page loads straight away; every other page loads when first visited,
@@ -79,6 +80,7 @@ function App() {
         <Navbar />
 
         <main className="main-content">
+          {location.pathname === "/" && <FloatingBubbles />}
           <ErrorBoundary>
             <Suspense fallback={<PageLoader />}>
               <div key={location.pathname} className="page-transition">

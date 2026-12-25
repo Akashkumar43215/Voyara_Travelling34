@@ -33,6 +33,25 @@
 
 /* ---------- Page transition: a soft fade when you move between pages (opacity only, so fixed bars stay put) ---------- */
 .page-transition { animation: fade-in 0.4s var(--ease-out) backwards; }
+/* the page itself also rises a little (its children, not the wrapper, so fixed bars are not moved) */
+.page-transition > * { animation: rise-sm 0.5s var(--ease-out) backwards; }
+
+/* ---------- Floating bubbles: a faint layer over the page (below the menu bar), never in the way of a click ---------- */
+.floating-bubbles { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.floating-bubbles span {
+  position: absolute; bottom: -120px; left: var(--left); width: var(--size); height: var(--size); border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.1) 60%, rgba(255, 255, 255, 0.04));
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, white);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--primary) 22%, transparent);
+  opacity: 0; animation: bubble-up var(--time) linear var(--delay) infinite;
+}
+@keyframes bubble-up {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+  10% { opacity: 0.4; }
+  50% { transform: translate(var(--drift), -55vh) scale(1); }
+  90% { opacity: 0.3; }
+  100% { opacity: 0; transform: translate(calc(var(--drift) * -0.5), -115vh) scale(1.1); }
+}
 
 /* ---------- Scroll progress line ---------- */
 .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1000; pointer-events: none; }
@@ -235,6 +254,8 @@
 /* ---------- Reduced motion: everything is still, nothing is hidden ---------- */
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
+  .floating-bubbles { display: none; }
+  .page-transition > * { animation: none; }
   .page-transition, .page-hero, .page-hero-badge, .page-hero-title, .page-hero-sub, .page-hero-actions,
   .page-hero-card, .hero-content > *, .hero-photo .search-btn { animation: none; }
   .hero-slide, .hero-slide.is-active { animation: none; transform: none; transition: none; }
