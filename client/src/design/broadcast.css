@@ -186,3 +186,27 @@ dialog, .tp-drawer, .modal, .dropdown, .nav-dropdown, [role="menu"], [role="dial
 :root[data-theme="dark"] .assistant-fab { background: #f1f1f1 !important; color: #0f0f0f !important; }
 .btn-primary, .search-btn, .auth-submit-btn { box-shadow: none !important; }
 .auth-icon, .auth-card-icon { background: var(--b-surface) !important; color: var(--b-ink) !important; }
+
+/* logged-in navbar: no 3D gradient, links never squeeze into icon-only blobs */
+.navbar-wrapper .nav-link { background-image: none !important; flex: 0 0 auto; padding: 8px 10px; gap: 6px; }
+.navbar-wrapper .nav-menu { flex-shrink: 0; gap: 0; }
+.navbar-wrapper .nav-link svg { color: var(--b-gray) !important; }
+.announce, .announce * { opacity: 1; }
+.announce-text, .announce p, .announce span:not(.announce-icon) { color: #fff !important; }
+
+/* on-hero utility strip (logged-in): ink text, flat grey icon discs */
+.nav-util { color: var(--b-ink) !important; }
+.nav-util-text strong { color: var(--b-ink) !important; font-weight: 500; }
+.nav-util-text small { color: var(--b-gray) !important; }
+.nav-util + .nav-util { border-left: 0 !important; }
+.nav-util-icon, .nav-util:hover .nav-util-icon { background: var(--b-surface) !important; background-image: none !important; color: var(--b-ink) !important; box-shadow: none !important; transform: none !important; }
+.nav-util:hover .nav-util-icon { background: var(--b-line) !important; }
+:root[data-theme="dark"] .nav-util, :root[data-theme="dark"] .nav-util-text strong { color: #f1f1f1 !important; }
+:root[data-theme="dark"] .nav-util-text small { color: #aaa !important; }
+:root[data-theme="dark"] .nav-util-icon { background: #272727 !important; color: #f1f1f1 !important; }
+.on-hero .nav-utility { justify-content: flex-end !important; }
+.nav-actions { margin-left: 0.5rem; }
+.nav-user, .nav-user * { color: var(--b-ink) !important; background-image: none; }
+.nav-user { background: var(--b-surface) !important; border: 0 !important; box-shadow: none !important; border-radius: 9999px; padding: 8px 14px; font-weight: 500; }
+:root[data-theme="dark"] .nav-user { background: #272727 !important; }
+:root[data-theme="dark"] .nav-user, :root[data-theme="dark"] .nav-user * { color: #f1f1f1 !important; }
