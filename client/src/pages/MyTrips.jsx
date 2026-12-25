@@ -20,6 +20,7 @@ import { cancelBookingRequest, changeBookingDates, getCancellationQuote, getMyBo
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 import PageHero from "../components/PageHero";
+import TripPlans from "../components/planner/TripPlans";
 import { plural } from "../i18n/plural";
 import { dateLocale } from "../i18n/runtime";
 
@@ -278,7 +279,7 @@ const MyTrips = () => {
         title={tx("My Trips")}
         subtitle={tx("View and manage your VOYARA bookings in one place.")}
         actions={
-          <Link to="/" className="page-hero-btn">
+          <Link to="/plan" className="page-hero-btn">
             <ArrowLeft size={17} />
             {tx("Plan New Trip")}
           </Link>
@@ -299,6 +300,10 @@ const MyTrips = () => {
             </button>
           </div>
         )}
+
+        <TripPlans onChanged={() => getMyBookings().then((r) => setBookings(r.data || []))} />
+
+        {bookings.length > 0 && <h2>{tx("All hotel bookings")}</h2>}
 
         {bookings.length > 0 && (
           <div className="trips-stats">
@@ -352,7 +357,7 @@ const MyTrips = () => {
             </p>
 
             <Link
-              to="/"
+              to="/plan"
               className="btn btn-primary"
             >
               {tx("Plan Your First Trip")}
@@ -389,13 +394,13 @@ const MyTrips = () => {
 
                     {booking.tripId && (
                       <span className="booking-trip-chip">
-                        Multi-city trip
+                        {tx("Part of a trip")}
                         {booking.status !== "cancelled" && (() => {
                           const stops = bookings
                             .filter((b) => b.tripId === booking.tripId && b.status !== "cancelled")
                             .sort((a, b) => new Date(a.checkIn) - new Date(b.checkIn));
 
-                          return ` · city ${stops.findIndex((b) => b._id === booking._id) + 1} of ${stops.length}`;
+                          return ` · ${tx("Stay {n} of {total}", { n: stops.findIndex((b) => b._id === booking._id) + 1, total: stops.length })}`;
                         })()}
                       </span>
                     )}

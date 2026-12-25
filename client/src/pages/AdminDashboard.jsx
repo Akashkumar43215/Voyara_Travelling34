@@ -6,6 +6,8 @@ import PageHero from "../components/PageHero";
 import RevenueChart from "../components/admin/RevenueChart";
 import BookingsManager from "../components/admin/BookingsManager";
 import TravelersPanel from "../components/admin/TravelersPanel";
+import TripsPanel from "../components/admin/TripsPanel";
+import PlannerSetupPanel from "../components/admin/PlannerSetupPanel";
 import { Shield, RefreshCw, User, Users, Plane, CheckCircle2, IndianRupee, MapPin, Hotel, ChevronRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { plural } from "../i18n/plural";
@@ -251,7 +253,7 @@ const AdminDashboard = () => {
       )}
 
       <nav className="admin-tabs" role="tablist" aria-label={tx("Admin sections")}>
-        {[["overview", "Overview"], ["bookings", "Bookings"], ["travelers", "Travelers"]].map(([id, label]) => (
+        {[["overview", "Overview"], ["trips", "Trips"], ["planner", "Route setup"], ["bookings", "Bookings"], ["travelers", "Travelers"]].map(([id, label]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? "active" : ""} onClick={() => setTab(id)}>
             {tx(label)}
             {id === "overview" && unreadMessages > 0 && <span className="admin-tab-dot" aria-label={`${unreadMessages} unread messages`} />}
@@ -262,6 +264,10 @@ const AdminDashboard = () => {
       {tab === "bookings" && <BookingsManager onChanged={loadDashboard} />}
 
       {tab === "travelers" && <TravelersPanel />}
+
+      {tab === "trips" && <TripsPanel />}
+
+      {tab === "planner" && <PlannerSetupPanel />}
 
       {tab === "overview" && (
         <>

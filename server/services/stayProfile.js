@@ -1,4 +1,5 @@
 const { detectStayType } = require("./stayImageService");
+const { TAX_RATE } = require("./addonCatalog");
 
 /**
  * Hotel details shown on the Stays listing (price, stars, rating, amenities,
@@ -138,7 +139,7 @@ const buildStayProfile = (stay, realReviews) => {
     price,
     originalPrice,
     discountPercent,
-    taxesPerNight: Math.round(price * 0.05),
+    taxesPerNight: Math.round(price * TAX_RATE),
     rating,
     ratingLabel: ratingLabel(rating),
     reviewCount,

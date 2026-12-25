@@ -99,7 +99,7 @@ const BookingDetails = () => {
   // ======================================================
 
   const taxes = useMemo(() => {
-    return Math.round(roomTotal * 0.05);
+    return 0;
   }, [roomTotal]);
 
   const totalAmount = roomTotal + taxes;
@@ -582,10 +582,10 @@ const BookingDetails = () => {
                   <strong>{formatMoney(shown.activitiesTotal)}</strong>
                 </div>
               )}
-              <div>
+              {shown.taxes > 0 && (<div>
                 <span>{tx("Taxes")}</span>
                 <strong>{formatMoney(shown.taxes)}</strong>
-              </div>
+              </div>)}
               <div className="booking-summary-total">
                 <span>{tx("Total")}</span>
                 <strong>{formatMoney(shown.totalAmount)}</strong>

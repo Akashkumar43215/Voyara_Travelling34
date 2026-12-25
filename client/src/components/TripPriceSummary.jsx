@@ -59,10 +59,10 @@ const TripPriceSummary = ({ trip, onQuote, title = "Price Summary", children }) 
           </div>
         )}
 
-        <div>
+        {quote?.taxes > 0 && (<div>
           <span>{tx("Taxes & fees")} <small>5%</small></span>
           <strong>{quote ? formatMoney(quote.taxes) : "..."}</strong>
-        </div>
+        </div>)}
       </div>
 
       <div className="trip-summary-total">

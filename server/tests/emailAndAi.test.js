@@ -114,7 +114,7 @@ test("an over-long AI reply is cut", async () => {
 });
 
 test("facts always carry the booking rules", () => {
-  assert.ok(factsFor(null).includes("5% tax") && factsFor({}).includes("24 hours"));
+  assert.ok(factsFor(null).includes("price = room") && factsFor({}).includes("24 hours"));
 });
 
 /* ---------------- CSV export ---------------- */

@@ -455,7 +455,7 @@ h1, h2, h3, .section-title, .card-title, .hero-title { font-weight: 900; letter-
   .on-hero .nav-account { display: block; position: relative; }
 }
 
-.nav-util { display: flex; align-items: center; gap: 0.65rem; flex: 0 1 204px; min-width: 0; padding: 0 0.8rem; color: #fff; text-decoration: none; }
+.nav-util { display: flex; align-items: center; gap: 0.55rem; flex: 0 1 204px; min-width: 0; padding: 0 0.6rem; color: #fff; text-decoration: none; }
 .nav-util + .nav-util { border-left: 1px dotted rgba(255, 255, 255, 0.4); }
 .nav-util-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #ffd24d; transition: background 0.2s ease, transform 0.2s ease; }
 .nav-util:hover .nav-util-icon { background: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }

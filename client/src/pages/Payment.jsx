@@ -43,7 +43,7 @@ const Payment = () => {
 
   const booking = location.state?.booking || null;
 
-  // Multi-city trip: the cities still to pay, and the ones already paid (each city is its own booking)
+  // A trip with several stays: the bookings still to pay, and the ones already paid
   const trip = location.state?.trip || null;
 
   const [method, setMethod] = useState("card");
@@ -306,18 +306,18 @@ const Payment = () => {
             PAYMENT LAYOUT
         ================================================== */}
 
-        {trip && (
+        {trip && trip.paid.length + trip.pending.length > 0 && (
           <div className="leg-pay-note">
             <strong>
-              City {trip.paid.length + 1} of {trip.paid.length + trip.pending.length + 1}: {booking.destination?.city || booking.destination?.name}
+              {tx("Stay {n} of {total}", { n: trip.paid.length + 1, total: trip.paid.length + trip.pending.length + 1 })}: {booking.accommodation?.name}
             </strong>
             <span>
               {trip.pending.length > 0
-                ? `Each city of your trip is paid on its own. ${trip.pending.length} more after this one.`
-                : "This is the last city of your trip."}
+                ? tx("Each hotel stay is paid on its own. {n} more after this one.", { n: trip.pending.length })
+                : tx("This is the last payment for your trip.")}
             </span>
             <button type="button" className="leg-pay-later" onClick={() => navigate("/trips")}>
-              Pay the rest later in My Trips
+              {tx("Pay the rest later in My Trips")}
             </button>
           </div>
         )}
@@ -774,7 +774,7 @@ const Payment = () => {
                 </div>
               )}
 
-              <div className="payment-summary-row">
+              {taxes > 0 && (<div className="payment-summary-row">
 
                 <span>
                   {tx("Taxes")}
@@ -787,7 +787,7 @@ const Payment = () => {
                   )}
                 </strong>
 
-              </div>
+              </div>)}
 
               {/* TOTAL */}
 

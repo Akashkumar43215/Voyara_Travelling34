@@ -9,15 +9,15 @@ import {
   Clock,
   Hotel,
   MapPin,
-  Plus,
   Users,
 } from "lucide-react";
 
 import TripPriceSummary from "../components/TripPriceSummary";
 import { TRANSPORT_LABELS, mealNames, stateForNext, tripFromState } from "../utils/trip";
 import PageHero from "../components/PageHero";
-import TripLegs from "../components/TripLegs";
-import { MAX_CITIES, addLeg, cityOf, clearCart, getCart, legKey, onCartChange, overlapWith, removeLeg } from "../utils/tripCart";
+import { useAuth } from "../context/AuthContext";
+import { addTripStay, getMyTrips } from "../services/trips";
+import { errorText } from "../components/planner/shared";
 import { useLanguage } from "../context/LanguageContext";
 import { plural } from "../i18n/plural";
 import { dateLocale } from "../i18n/runtime";
@@ -28,11 +28,9 @@ const TripBuilder = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Stops already saved for a multi-city trip
-  const [cart, setCart] = useState(getCart);
-  const [cartError, setCartError] = useState("");
-
-  useEffect(() => onCartChange(() => setCart(getCart())), []);
+  const { isAuthenticated } = useAuth();
+  const [adding, setAdding] = useState(false);
+  const [addError, setAddError] = useState("");
 
   const selectedLocation = location.state?.location || null;
   const selectedPlaces = location.state?.selectedPlaces || [];
@@ -122,63 +120,68 @@ const TripBuilder = () => {
   ]);
 
   // ======================================================
-  // CONTINUE TO BOOKING DETAILS
+  // ADD THIS HOTEL TO THE TRIP
   // ======================================================
 
-  // Saves the city on this page as a stop of the multi-city trip. False when its dates overlap another stop.
-  const saveStop = () => {
-    const clash = overlapWith(cart, wholeTrip);
-
-    if (clash) {
-      setCartError(`These dates overlap your stop in ${cityOf(clash)} (${clash.checkIn} to ${clash.checkOut}). Change the dates or remove that stop.`);
-
-      return false;
-    }
-
-    setCartError("");
-    addLeg(wholeTrip);
-
-    return true;
-  };
-
-  const handleAddCity = () => {
+  const handleContinue = async () => {
     if (!selectedLocation || !selectedStay || !selectedRoom) return;
 
-    if (saveStop()) navigate("/state-region", { state: { addingCity: true } });
-  };
-
-  const handleContinue = () => {
-    if (!selectedLocation || !selectedStay || !selectedRoom) {
-      return;
-    }
-
-    // other cities are saved: book them all together on the multi-city page
-    if (cart.legs.some((leg) => leg.key !== legKey(wholeTrip))) {
-      if (saveStop()) navigate("/trip-checkout");
+    if (!isAuthenticated) {
+      navigate("/login", {
+        state: {
+          from: { pathname: "/trip-builder", state: location.state },
+          message: "Please log in to continue your booking. Your trip details are saved.",
+        },
+      });
 
       return;
     }
 
-    // only this city: the usual single-city booking
-    clearCart();
-
-    navigate("/booking-details", {
-      state: {
-        location: selectedLocation,
-        selectedPlaces,
-        selectedStay,
-        selectedRoom,
-        checkIn,
-        checkOut,
-        rooms,
-        adults,
-        children,
-        nights,
-        meals,
-        transport,
-        activities,
+    const place = selectedLocation.city || selectedLocation.name || "";
+    const stay = {
+      destination: place,
+      hotel: {
+        placeId: selectedStay.geoapifyPlaceId || selectedStay.placeId || selectedStay.id || "",
+        name: selectedStay.name,
+        address: selectedStay.address || "",
+        city: selectedStay.city || place,
+        state: selectedStay.state || "",
+        image: selectedStay.image || "",
       },
-    });
+      roomId: selectedRoom._id || selectedRoom.id,
+      checkIn,
+      checkOut,
+      rooms,
+      meals,
+      transport,
+      activities: activities.map((a) => ({ id: a.id, name: a.name })),
+    };
+
+    setAdding(true);
+    setAddError("");
+
+    try {
+      const active = (await getMyTrips()).data.find((t) => t.trip.status === "active");
+
+      if (!active) {
+        // no trip yet: create one first, and this hotel is added to it
+        navigate("/plan", {
+          state: {
+            pendingStay: stay,
+            prefill: { region: selectedLocation.state || place, startDate: checkIn, endDate: checkOut, adults, children },
+          },
+        });
+
+        return;
+      }
+
+      await addTripStay(active.trip._id, stay);
+      navigate("/plan?step=5");
+    } catch (err) {
+      setAddError(errorText(err));
+    } finally {
+      setAdding(false);
+    }
   };
 
   // The whole trip, for editing a step and for the live total
@@ -584,18 +587,6 @@ const TripBuilder = () => {
               TRIP TOTAL (calculated by the server)
           ================================================== */}
 
-          {/* ==================================================
-              OTHER CITIES OF THIS TRIP
-          ================================================== */}
-
-          {cart.legs.length > 0 && (
-            <div className="trip-builder-section">
-              <h2 className="section-title">Other cities in this trip</h2>
-              <TripLegs legs={cart.legs} onRemove={removeLeg} />
-              <p className="leg-hint">The city on this page joins them when you add another city or continue. Different cities can't have overlapping dates.</p>
-            </div>
-          )}
-
           <div className="trip-builder-total">
             <TripPriceSummary trip={wholeTrip} title={tx("Trip total")} />
           </div>
@@ -604,25 +595,16 @@ const TripBuilder = () => {
               CONTINUE
           ================================================== */}
 
-          {cartError && <p className="leg-error">{cartError}</p>}
+          {addError && <p className="leg-error" role="alert">{addError}</p>}
 
           <div className="trip-builder-actions">
 
             <button
-              type="button"
-              className="btn leg-add"
-              disabled={(cart.legs.some((leg) => leg.key === legKey(wholeTrip)) ? cart.legs.length : cart.legs.length + 1) >= MAX_CITIES}
-              onClick={handleAddCity}
-            >
-              <Plus size={16} />
-              Add another city
-            </button>
-
-            <button
               className="btn btn-primary"
               onClick={handleContinue}
+              disabled={adding}
             >
-              {tx("Continue to Trip Review")}
+              {tx("Add to my trip")}
               <ArrowRight size={17} />
             </button>
 

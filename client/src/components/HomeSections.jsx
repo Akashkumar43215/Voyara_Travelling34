@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 const OFFERS = [
   { tab: "Stays", title: "Weekend getaway", text: "Pick a city, choose a stay near the sights and book in a few steps.", to: "/stays", cta: "Find stays" },
   { tab: "Stays", title: "Heritage and palaces", text: "Browse curated forts, temples and palaces, then find hotels nearby.", to: "/state-region", cta: "Explore places" },
-  { tab: "Trips", title: "Build a full trip", text: "Add meals, travel and activities to your room in one booking.", to: "/trip-builder", cta: "Plan a trip" },
+  { tab: "Trips", title: "Build a full trip", text: "Add meals, travel and activities to your room in one booking.", to: "/plan", cta: "Plan a trip" },
   { tab: "Trips", title: "Hills and beaches", text: "From the Himalayas to Goa, start with a region that suits your season.", to: "/state-region", cta: "Browse regions" },
   { tab: "Help", title: "Ask the VOYARA assistant", text: "Get itinerary tips and check your bookings by chatting.", to: "/trips", cta: "My trips" },
 ];

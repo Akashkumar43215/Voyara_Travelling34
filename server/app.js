@@ -31,6 +31,7 @@ const stateRoutes = require("./routes/stateRoutes");
 const placeRoutes = require("./routes/placeRoutes");
 const contactRoutes = require("./routes/contactRoutes");
 const assistantRoutes = require("./routes/assistantRoutes");
+const tripPlanRoutes = require("./routes/tripPlanRoutes");
 const { razorpayWebhook } = require("./controllers/paymentController");
 const { isConfigured: onlinePaymentOn } = require("./services/razorpayService");
 
@@ -136,6 +137,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/location", searchLimiter, locationRoutes);
 app.use("/api/addons", searchLimiter, addonRoutes);
 app.use("/api/bookings", bookingLimiter, bookingRoutes);
+app.use("/api/trip-plans", tripPlanRoutes);
+app.use("/api/planner", require("./routes/plannerRoutes"));
 app.use("/api/contact", contactLimiter, contactRoutes);
 app.use("/api/assistant", searchLimiter, assistantRoutes);
 app.use("/api/admin", adminRoutes);

@@ -22,19 +22,24 @@ Built with the MERN stack (MongoDB, Express, React, Node.js). Responsive from a 
 
 ## What it does
 
+One traveler has **one active trip**, planned at `/plan` from arrival to departure and saved on the server.
+
 | Step | What the traveler does |
 |---|---|
-| 1. Explore | Browse 36 states and UTs and 234 curated landmarks, or search any city |
-| 2. Places | Pick several places to visit (P1, P2, P3...) |
-| 3. Hotels | Hotels around those places, with the distance to each one. Filter by budget, stars, rating, free cancellation and amenities. Sort by distance, price or rating |
-| 4. Rooms | Choose dates, guests and a room type, and check availability |
-| 5. Meals & facilities | Food included or excluded; breakfast, lunch and dinner one by one; hotel facilities; real restaurants nearby |
-| 6. Travel & activities (optional) | Cab, SUV, bike or bus (AC or non-AC), plus experiences and nearby attractions |
-| 7. Preview, details, review | See the whole trip and the full price, enter traveler details |
-| 8. Payment | Demo payment, or Razorpay checkout when keys are set |
+| 1. Trip information | Name, starting city, region, dates (up to 30 days), travellers, budget. Every day is created automatically |
+| 2. Arrival | Flight, train, bus or car, pickup and cost. Writes the first day's schedule |
+| 3. Destinations | Several places, in order, with the number of days for each |
+| 4. Daily itinerary | A timeline per day: sightseeing, activities, meals, transport, breaks, check-in and check-out |
+| 5. Accommodation | Hotels and rooms for each destination, with meal packages. Stays cannot overlap |
+| 6. Transportation | Local and intercity travel, plus rental vehicles booked with a hotel |
+| 7. Meals & activities | Per day, plus experiences booked with a hotel |
+| 8. Departure | The way home and the drop; writes the last day's schedule |
+| 9. Budget & review | The whole journey, with totals by category (nothing counted twice) |
+| 10. Booking & payment | Every stay becomes a normal booking; demo payment, or Razorpay when keys are set |
 
-| 9. My Trips | View bookings and **cancel** them, with free-cancellation refunds |
-| Also | An **About** page (story, how it works, honest real-vs-demo list, FAQ) and a **Contact** page with a working message form |
+**My Trips** shows the active trip and the completed and cancelled ones. Cancelling a trip previews the refunds first. Older bookings stay listed and work as before.
+
+Trip API: `/api/trip-plans` (see `server/routes/tripPlanRoutes.js`). Admins see all trips at `GET /api/admin/trips`.
 
 Also: change the dates of a booking (My Trips), reviews with photos and "helpful" votes, favorites, a travel **assistant** (rule based, optional Claude AI) that can open the booking flow with the trip filled in, booking emails (optional), a language switch in the navbar (English, Hindi and Odia; every page, server message and curated place is translated, and the navbar keeps one size in all three), an admin dashboard (revenue chart, bookings search and CSV export, cancel and refund, user roles, contact inbox), one consistent design on every page, a **light / dark mode** button (it follows your device setting and remembers your choice), and a lively feel: a Home photo slideshow, a Featured Journeys slider, pages that fade in, cards that rise as you scroll, counting numbers and smooth hover effects (all switched off for visitors who ask for reduced motion).
 
@@ -195,3 +200,9 @@ Read [AGENTS.md](AGENTS.md) and [CORE_STYLE.md](CORE_STYLE.md) first. Keep `npm 
 ## License
 
 Academic and demonstration project.
+
+## Trip board (ready routes)
+
+An admin sets up cities, places, drive times and routes per state in **Admin → Route setup**. Travellers pick cities and a route on **Plan a Trip**, and the day-by-day plan is generated from that data.
+
+For an example Odisha setup (only created if Odisha has none): `cd server && node scripts/seedPlannerOdisha.js`. Check its distances and drive times before relying on them.

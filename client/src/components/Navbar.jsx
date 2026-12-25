@@ -5,6 +5,7 @@ import {
   MapPin,
   Hotel,
   Briefcase,
+  Map as MapIcon,
   User,
   Shield,
   Menu,
@@ -152,6 +153,17 @@ const Navbar = () => {
 
               <li>
                 <Link
+                  to="/plan"
+                  className={`nav-link ${isActive('/plan')}`}
+                  onClick={closeMenu}
+                >
+                  <MapIcon size={15} />
+                  {t('nav.plan')}
+                </Link>
+              </li>
+
+              <li>
+                <Link
                   to="/trips"
                   className={`nav-link ${isActive('/trips')}`}
                   onClick={closeMenu}
@@ -287,7 +299,7 @@ const Navbar = () => {
                 <span className="nav-util-icon"><Compass size={20} /></span>
                 <span className="nav-util-text">
                   <strong>{t('nav.destinations')}</strong>
-                  <small>Explore 36 states</small>
+                  <small>36 states</small>
                 </span>
               </Link>
 
@@ -295,7 +307,15 @@ const Navbar = () => {
                 <span className="nav-util-icon"><Hotel size={20} /></span>
                 <span className="nav-util-text">
                   <strong>{t('nav.stays')}</strong>
-                  <small>Hotels and villas</small>
+                  <small>Hotels, villas</small>
+                </span>
+              </Link>
+
+              <Link to="/plan" className="nav-util">
+                <span className="nav-util-icon"><MapIcon size={20} /></span>
+                <span className="nav-util-text">
+                  <strong>{t('nav.plan')}</strong>
+                  <small>Day by day</small>
                 </span>
               </Link>
 
@@ -303,7 +323,7 @@ const Navbar = () => {
                 <span className="nav-util-icon"><Briefcase size={20} /></span>
                 <span className="nav-util-text">
                   <strong>{t('nav.trips')}</strong>
-                  <small>Manage bookings</small>
+                  <small>Bookings</small>
                 </span>
               </Link>
 
@@ -311,7 +331,7 @@ const Navbar = () => {
                 <span className="nav-util-icon"><Heart size={20} /></span>
                 <span className="nav-util-text">
                   <strong>{t('nav.favorites')}</strong>
-                  <small>Save favourites</small>
+                  <small>Saved places</small>
                 </span>
               </Link>
             </div>

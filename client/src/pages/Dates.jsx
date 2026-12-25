@@ -22,7 +22,6 @@ import {
   Check,
   Star,
   Clock,
-  Route,
   ShieldCheck,
 } from "lucide-react";
 
@@ -30,8 +29,6 @@ import { getRoomsByStay } from "../services/api";
 
 import PageHero from "../components/PageHero";
 import TripPriceSummary from "../components/TripPriceSummary";
-import TripLegs from "../components/TripLegs";
-import { addDays, cityOf, getCart, nextStart, overlapWith } from "../utils/tripCart";
 import { tripFromState } from "../utils/trip";
 import { useLanguage } from "../context/LanguageContext";
 import { dateLocale } from "../i18n/runtime";
@@ -187,16 +184,11 @@ const Dates = () => {
   // Start from the dates and guests chosen earlier (home page / hotel search)
   const incoming = location.state || {};
 
-  // A multi-city trip: this city starts when the last saved one ends
-  const [cart] = useState(getCart);
-  const cartStart = nextStart(cart);
-  const startsAfterCart = Boolean(cartStart) && (!incoming.checkIn || incoming.checkIn < cartStart);
-
   const [checkIn, setCheckIn] =
-    useState(startsAfterCart ? cartStart : incoming.checkIn || tomorrow);
+    useState(incoming.checkIn || tomorrow);
 
   const [checkOut, setCheckOut] =
-    useState(startsAfterCart ? addDays(cartStart, 1) : incoming.checkOut || dayAfterTomorrow);
+    useState(incoming.checkOut || dayAfterTomorrow);
 
   // ======================================================
   // GUEST DETAILS
@@ -231,20 +223,11 @@ const Dates = () => {
       return tx("Check-out date must be after check-in.");
     }
 
-    const clash = overlapWith(cart, { selectedStay, selectedRoom, checkIn, checkOut });
-
-    if (clash) {
-      return `These dates overlap your stop in ${cityOf(clash)}. Choose a check-in on or after ${clash.checkOut}.`;
-    }
-
     return "";
   }, [
     checkIn,
     checkOut,
     today,
-    cart,
-    selectedStay,
-    selectedRoom,
   ]);
 
   // ======================================================
@@ -537,20 +520,6 @@ const Dates = () => {
               SELECTED STAY
           ================================================== */}
 
-          {cart.legs.length > 0 && (
-            <div className="dates-form-card">
-              <div className="dates-form-heading">
-                <Route size={24} />
-                <div>
-                  <h2>Your trip so far</h2>
-                  <p>This city comes after these. Check-in on or after {cartStart}; stops can't overlap.</p>
-                </div>
-              </div>
-
-              <TripLegs legs={cart.legs} />
-            </div>
-          )}
-
           <div className="ds-stay">
             {selectedStay.image ? (
               <img src={selectedStay.image} alt="" loading="lazy" />
@@ -771,7 +740,7 @@ const Dates = () => {
 
                           {nights > 0 && (
                             <p className="ds-room-total">
-                              ₹{(Number(room.pricePerNight) * nights).toLocaleString("en-IN")} for {nights} {nights === 1 ? "night" : "nights"} <small>before taxes, per room</small>
+                              ₹{(Number(room.pricePerNight) * nights).toLocaleString("en-IN")} for {nights} {nights === 1 ? "night" : "nights"} <small>per room</small>
                             </p>
                           )}
 

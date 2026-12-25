@@ -9,7 +9,7 @@
  * Prices are indicative demo prices for this project.
  */
 
-const TAX_RATE = 0.05;
+const TAX_RATE = 0; // no tax is added to a booking; the quote still carries a `taxes` of 0
 
 /* ----------------------------------------------------------------------------
  * MEALS
@@ -250,7 +250,7 @@ const priceAddons = (input) => {
   };
 };
 
-/** Room + add-ons + 5% taxes: the amounts a booking is charged. */
+/** Room + add-ons: the amounts a booking is charged. */
 const priceBooking = ({ roomPricePerNight, rooms, nights, ...rest }) => {
   // Refuse nonsense before any money is worked out (negative, fractional or huge values)
   const price = Number(roomPricePerNight);

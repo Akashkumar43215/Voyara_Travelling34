@@ -344,8 +344,11 @@ const createBooking = async (req, res) => {
         status: { $ne: "cancelled" },
       }).select("checkIn checkOut");
 
-      if (otherStops.length >= MAX_TRIP_CITIES) {
-        return res.status(400).json({ success: false, message: `A trip can have up to ${MAX_TRIP_CITIES} cities.` });
+      // set only by the trip planner (in-process), never by a request
+      const maxStops = req.maxTripStops || MAX_TRIP_CITIES;
+
+      if (otherStops.length >= maxStops) {
+        return res.status(400).json({ success: false, message: `A trip can have up to ${maxStops} cities.` });
       }
 
       if (findTripOverlap(otherStops, checkInDate, checkOutDate)) {
@@ -486,7 +489,7 @@ const createBooking = async (req, res) => {
     // SERVER-SIDE PRICING
     // ==================================================
 
-    // Room + meals + local travel + activities + 5% tax, all worked out here.
+    // Room + meals + local travel + activities, all worked out here.
     // The page only sends WHAT was chosen, never any prices.
     const priced = priceBooking({
       roomPricePerNight: pricePerNight,

@@ -26,8 +26,8 @@ const SCRIPTS = {
 };
 
 const PHRASE_FILES = {
-  hi: ["hi-ui.js", "hi-data.js"],
-  or: ["or-ui-1.js", "or-ui-2.js", "or-ui-3.js", "or-ui-4.js", "or-server.js", "or-data.js"],
+  hi: ["hi-ui.js", "hi-data.js", "hi-plan.js"],
+  or: ["or-ui-1.js", "or-ui-2.js", "or-ui-3.js", "or-ui-4.js", "or-server.js", "or-data.js", "or-plan.js"],
 };
 
 const LANGS = ["hi", "or"];

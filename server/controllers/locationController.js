@@ -2,11 +2,13 @@ const {
   autocompleteLocation,
   searchPlaces,
   searchAccommodation,
+  getPlaceDetails,
 } = require("../services/geoapifyService");
 
 const { attachStayPhotos, resolvePhoto } = require("../services/stayPhotoService");
 const { attachStockImages } = require("../services/stayImageService");
 const { ensureDefaultRooms } = require("../services/roomService");
+const { TAX_RATE } = require("../services/addonCatalog");
 const { attachPlaceImages, distanceKm } = require("../services/placeImageService");
 const { buildStayProfile } = require("../services/stayProfile");
 const { extractFacilities } = require("../services/facilityExtractor");
@@ -482,7 +484,7 @@ const stays = async (req, res) => {
 
       if (realPrice) {
         profile.price = realPrice;
-        profile.taxesPerNight = Math.round(realPrice * 0.05);
+        profile.taxesPerNight = Math.round(realPrice * TAX_RATE);
         profile.originalPrice = Math.max(
           realPrice + 100,
           Math.round((realPrice / (1 - profile.discountPercent / 100)) / 100) * 100
@@ -562,36 +564,48 @@ const saveStay = async (req, res) => {
       });
     }
 
+    // Nobody can add a hotel the map does not know: what is stored (name, place and type, which
+    // sets the room prices) comes from the map's own record, not from the request.
+    let real;
+
+    try {
+      real = (await getPlaceDetails(String(placeId))).features?.[0]?.properties;
+    } catch (error) {
+      const unknown = [400, 404].includes(error.response?.status);
+
+      return res.status(unknown ? 400 : 502).json({
+        success: false,
+        message: unknown ? "This hotel could not be verified." : "Could not check this hotel right now. Please try again.",
+      });
+    }
+
+    if (!real?.name || !(real.categories || []).some((c) => String(c).startsWith("accommodation"))) {
+      return res.status(400).json({ success: false, message: "This hotel could not be verified." });
+    }
+
     const stay =
       await Stay.create({
         geoapifyPlaceId: placeId,
 
-        name: name.trim(),
+        name: String(real.name).trim(),
 
         address:
-          address?.trim() || "",
+          String(real.formatted || real.address_line2 || address || "").trim(),
 
         city:
-          city?.trim() || "",
+          String(real.city || real.county || city || "").trim(),
 
         state:
-          state?.trim() || "",
+          String(real.state || state || "").trim(),
 
-        latitude:
-          Number.isFinite(Number(latitude))
-            ? Number(latitude)
-            : null,
+        latitude: Number.isFinite(Number(real.lat)) ? Number(real.lat) : null,
 
-        longitude:
-          Number.isFinite(Number(longitude))
-            ? Number(longitude)
-            : null,
+        longitude: Number.isFinite(Number(real.lon)) ? Number(real.lon) : null,
 
         // Keep the specific type (accommodation.hotel, .guest_house...) so
         // room pricing matches the listing
         category:
-          categories?.find((c) => String(c).startsWith("accommodation.")) ||
-          categories?.[0] ||
+          real.categories.find((c) => String(c).startsWith("accommodation.")) ||
           "accommodation",
       });
 

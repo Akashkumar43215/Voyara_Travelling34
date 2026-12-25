@@ -84,7 +84,7 @@ test("validateDates is shared by new bookings and date changes", () => {
 test("pricing refuses negative, fractional and huge values", () => {
   const base = { roomPricePerNight: 2500, rooms: 1, nights: 2, adults: 2, children: 0 };
 
-  assert.equal(priceBooking(base).totalAmount, 5250);
+  assert.equal(priceBooking(base).totalAmount, 5000);
 
   for (const bad of [{ rooms: -1 }, { rooms: 1e9 }, { nights: 1e9 }, { nights: 0.5 }, { roomPricePerNight: -100 }, { adults: 1.5 }, { children: -1 }]) {
     assert.equal(priceBooking({ ...base, ...bad }).ok, false, JSON.stringify(bad));

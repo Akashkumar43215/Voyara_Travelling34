@@ -830,6 +830,71 @@ const getPlaceDetails = async (placeId) => {
 
 /*
 |--------------------------------------------------------------------------
+| DRIVE DISTANCE AND TIME BETWEEN TWO POINTS (Routing API)
+|--------------------------------------------------------------------------
+*/
+
+const getDriveRoute = async (from, to) => {
+  const response = await axios.get(`${GEOAPIFY_BASE_URL}/v1/routing`, {
+    params: { waypoints: `${from.latitude},${from.longitude}|${to.latitude},${to.longitude}`, mode: "drive", apiKey: getApiKey() },
+    timeout: 15000,
+  });
+  const route = response.data?.features?.[0]?.properties;
+
+  if (!route || !(route.distance > 0) || !(route.time > 0)) return null;
+
+  return { km: Math.max(1, Math.round(route.distance / 1000)), minutes: Math.max(1, Math.round(route.time / 60)) };
+};
+
+/*
+|--------------------------------------------------------------------------
+| AIRPORTS, RAILWAY STATIONS AND BUS STANDS OF A STATE (Places API)
+|--------------------------------------------------------------------------
+*/
+
+const hubCache = new Map(); // state name -> { at, hubs }
+const HUB_CACHE_MS = 24 * 60 * 60 * 1000;
+const HUB_SEARCHES = [
+  ["airport", "airport", 40, /airport/i],
+  ["railway", "public_transport.train", 100, /(station|junction|terminus|central|cantt)/i],
+  ["bus", "public_transport.bus", 100, /^(?!.*\b(to|rickshaw|auto)\b).*(bus (stand|station|terminus|terminal|depot|port)|isbt)/i],
+];
+
+const searchHubs = async (stateName) => {
+  const cached = hubCache.get(stateName);
+
+  if (cached && Date.now() - cached.at < HUB_CACHE_MS) return cached.hubs;
+
+  const placeId = (await resolveState(stateName))?.properties?.place_id;
+
+  if (!placeId) return [];
+
+  const hubs = [];
+
+  for (const [type, categories, limit, nameLooksRight] of HUB_SEARCHES) {
+    const response = await axios.get(`${GEOAPIFY_BASE_URL}/v2/places`, {
+      params: { categories, filter: `place:${placeId}`, limit, lang: "en", apiKey: getApiKey() },
+      timeout: 15000,
+    });
+    const names = new Set();
+
+    for (const feature of response.data?.features || []) {
+      const name = String(feature?.properties?.name || "").trim().slice(0, 120);
+
+      if (names.size < 25 && name && nameLooksRight.test(name) && !names.has(name.toLowerCase())) {
+        names.add(name.toLowerCase());
+        hubs.push({ name, type, city: "" });
+      }
+    }
+  }
+
+  hubCache.set(stateName, { at: Date.now(), hubs });
+
+  return hubs;
+};
+
+/*
+|--------------------------------------------------------------------------
 | EXPORTS
 |--------------------------------------------------------------------------
 */
@@ -841,4 +906,6 @@ module.exports = {
   searchAccommodation,
   getPlaceDetails,
   resolveState,
+  getDriveRoute,
+  searchHubs,
 };

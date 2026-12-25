@@ -2,5 +2,6 @@
 // only when a visitor chooses Hindi (see runtime.js).
 import { hiUi } from "./hi-ui";
 import { hiData } from "./hi-data";
+import { hiPlan } from "./hi-plan";
 
-export const hiPhrases = { ...hiUi, ...hiData };
+export const hiPhrases = { ...hiUi, ...hiData, ...hiPlan };

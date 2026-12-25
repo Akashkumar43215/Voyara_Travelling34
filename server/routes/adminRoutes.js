@@ -13,6 +13,9 @@ const {
   getRevenueSeries,
 } = require("../controllers/adminManageController");
 
+const { getAdminTrips } = require("../controllers/adminTripController");
+const { driveBetween, getAdminSetup, saveSetup } = require("../controllers/plannerController");
+
 const {
   protect,
   adminOnly,
@@ -52,6 +55,10 @@ router.patch("/messages/:id/read", protect, adminOnly, markMessageRead);
 router.get("/bookings/export", protect, adminOnly, exportBookings);
 router.patch("/bookings/:bookingId/cancel", protect, adminOnly, adminCancelBooking);
 router.get("/revenue", protect, adminOnly, getRevenueSeries);
+router.get("/trips", protect, adminOnly, getAdminTrips);
+router.post("/planner/drive", protect, adminOnly, driveBetween);
+router.get("/planner/:stateSlug", protect, adminOnly, getAdminSetup);
+router.put("/planner/:stateSlug", protect, adminOnly, saveSetup);
 router.get("/users", protect, adminOnly, getAdminUsers);
 router.patch("/users/:userId/role", protect, adminOnly, setUserRole);
 

@@ -76,7 +76,7 @@
 @media (min-width: 901px) {
   .nav-menu .nav-link {
     width: 84px; min-width: 84px; height: 56px; box-sizing: border-box;
-    justify-content: flex-start; padding: 8px 0.25rem 0;
+    justify-content: flex-start; padding: 8px 0.1rem 0; font-size: 0.74rem;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 }
@@ -90,7 +90,7 @@
 @media (min-width: 901px) and (max-width: 1400px) {
   .nav-brand { width: 150px; flex-basis: 150px; }
   .nav-menu { gap: 0.2rem; }
-  .nav-menu .nav-link { width: 72px; min-width: 72px; font-size: 0.74rem; }
+  .nav-menu .nav-link { width: 72px; min-width: 72px; font-size: 0.66rem; letter-spacing: -0.01em; }
   .nav-actions { gap: 0.4rem; }
   .nav-actions .btn { width: 88px; font-size: 0.8rem; }
   .nav-actions .btn-admin { width: 84px; }
@@ -117,4 +117,9 @@
   .nav-brand-logo { width: 34px; height: 34px; }
   .lang-toggle { width: 60px; flex-basis: 60px; }
   .nav-actions { gap: 0.2rem; }
+}
+
+/* narrow laptops and landscape tablets: eight links need smaller labels to stay whole */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .navbar .nav-menu .nav-link { padding-left: 0; padding-right: 0; font-size: 0.6rem; letter-spacing: -0.02em; }
 }

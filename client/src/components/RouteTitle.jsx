@@ -22,6 +22,7 @@ const TITLES = [
   ["/payment", "Payment"],
   ["/trip-confirmation", "Booking confirmed"],
   ["/trips", "My trips"],
+  ["/plan", "Plan a trip"],
   ["/favorites", "My favorites"],
   ["/login", "Login"],
   ["/register", "Create an account"],

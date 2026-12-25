@@ -1,0 +1,161 @@
+/* ======================================================
+   VOYARA redesign from DESIGN.md (airbnb.com system). Loaded after luxe.css.
+   White canvas, one Rausch accent, 8px buttons, 14px cards, pill search, one shadow tier.
+   Remove the import in main.jsx (and the Inter font link) to revert.
+   ====================================================== */
+
+:root {
+  --v-rausch: #ff385c;
+  --v-rausch-active: #e00b41;
+  --v-rausch-disabled: #ffd1da;
+  --v-error: #c13515;
+  --v-hairline: #dddddd;
+  --v-hairline-soft: #ebebeb;
+  --v-shadow-one: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px, rgba(0, 0, 0, 0.1) 0 4px 8px;
+
+  --v-paper: #ffffff; --v-ink: #222222; --v-sand: #dddddd;
+  --v-teal: #ff385c; --v-teal-deep: #e00b41; --v-teal-soft: #fff0f3;
+  --v-marigold: #ff385c; --v-indigo: #ff385c;
+  --v-danger: #c13515; --v-ok: #222222;
+
+  /* DESIGN.md names Cereal VF/Circular; Inter is its documented open substitute. */
+  --v-font-ui: "Airbnb Cereal VF", Circular, "Inter", "Noto Sans Devanagari", "Noto Sans Oriya", -apple-system, system-ui, Roboto, "Helvetica Neue", sans-serif;
+  --v-font-display: var(--v-font-ui);
+
+  --v-radius-ctl: 8px;
+  --v-radius-plate: 14px;
+  --v-arch: 14px;
+  --v-shadow-float: var(--v-shadow-one);
+  --v-line: 1px solid var(--v-hairline);
+
+  --mmt-blue: #ff385c; --mmt-blue-dark: #e00b41;
+  --mmt-gradient: linear-gradient(0deg, #ff385c, #ff385c);
+  --mmt-orange: #ff385c; --mmt-green: #222222; --mmt-red: #c13515;
+  --primary: #ff385c; --primary-dark: #e00b41; --primary-light: #fff0f3;
+  --accent: #ff385c; --accent-light: #fff0f3;
+  --secondary: #222222; --secondary-light: #f7f7f7;
+  --gold: #222222; --gold-light: #222222;
+  --font-sans: var(--v-font-ui); --font-serif: var(--v-font-display);
+  --page-bg: #ffffff; --bg-main: #ffffff; --bg-card: #ffffff; --bg-subtle: #f7f7f7;
+  --bg-dark: #222222; --ink: #222222; --text-main: #222222;
+  --text-muted: #6a6a6a; --text-light: #929292;
+  --border: #dddddd; --border-focus: #222222;
+  --hero-from: #222222; --hero-to: #3f3f3f;
+  --radius-sm: 8px; --radius-md: 14px; --radius-lg: 14px; --radius-xl: 32px;
+  --card-radius: 14px; --card-border: #ebebeb;
+  --shadow-card: none; --shadow-card-hover: var(--v-shadow-one); --card-shadow: none;
+}
+
+/* Airbnb has no dark mode; the toggle stays, with Rausch lifted for contrast on dark. */
+:root[data-theme="dark"] {
+  --v-paper: #121212; --v-ink: #f2f2f2; --v-sand: #333333;
+  --v-teal: #ff5a78; --v-teal-soft: #3a1520; --v-indigo: #ff5a78;
+  --mmt-blue: #ff5a78; --mmt-blue-dark: #ff7d93;
+  --mmt-gradient: linear-gradient(0deg, #ff385c, #ff385c);
+  --primary: #ff385c; --primary-dark: #ff5a78; --primary-light: #3a1520;
+  --accent: #ff5a78; --accent-light: #3a1520;
+  --secondary: #f2f2f2; --secondary-light: #1e1e1e;
+  --page-bg: #121212; --bg-main: #121212; --bg-card: #1c1c1c; --bg-subtle: #1e1e1e;
+  --bg-dark: #0a0a0a; --ink: #f2f2f2; --text-main: #f2f2f2;
+  --text-muted: #b0b0b0; --text-light: #8a8a8a;
+  --border: #333333; --border-focus: #f2f2f2; --card-border: #2c2c2c;
+  --hero-from: #0a0a0a; --hero-to: #222222;
+  --v-hairline: #333333; --v-hairline-soft: #2c2c2c;
+}
+
+body { font-family: var(--v-font-ui); background: var(--bg-main); color: var(--text-main); font-size: 16px; line-height: 1.5; }
+
+/* ---------- Type: modest weights, photography carries the weight ---------- */
+h1, h2, h3, .section-title, .hero-title, .page-hero-title {
+  font-family: var(--v-font-ui); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; font-variation-settings: normal;
+}
+.section-title { font-size: clamp(1.375rem, 2.2vw, 1.75rem); font-weight: 700; letter-spacing: 0; }
+.hero-title, .page-hero-title { font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.section-tag { color: var(--text-muted); font-weight: 600; font-size: 0.875rem; }
+.section-desc { color: var(--text-muted); }
+:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+/* ---------- Top nav: white, hairline, 80px ---------- */
+.navbar-wrapper { background: var(--bg-main); backdrop-filter: none; border-bottom: 1px solid var(--v-hairline); }
+.navbar-wrapper.on-hero { background: transparent; border-bottom-color: transparent; }
+.navbar { min-height: 80px; }
+.nav-brand { font-family: var(--v-font-ui); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.02em; color: var(--v-rausch); }
+.nav-brand-logo { background: var(--v-rausch); border-radius: 8px; }
+.nav-brand-sub { color: var(--text-muted); }
+.nav-link { font-weight: 600; font-size: 1rem; color: var(--text-muted); }
+.nav-link:hover, .nav-link.active { color: var(--text-main); }
+.nav-link.active::after { background: var(--text-main); height: 2px; border-radius: 0; }
+
+/* ---------- Buttons: Rausch fill, 8px radius, 48px ---------- */
+.btn { border-radius: 8px; font-weight: 500; font-size: 1rem; min-height: 48px; padding: 14px 24px; }
+.btn-primary { background: var(--v-rausch); color: #fff; box-shadow: none; }
+.btn-primary:hover { background: var(--v-rausch-active); transform: none; box-shadow: none; }
+.btn-primary:active { background: var(--v-rausch-active); }
+.btn-primary:disabled, .btn-primary[disabled] { background: var(--v-rausch-disabled); color: #fff; cursor: not-allowed; }
+:root[data-theme="dark"] .btn-primary { color: #fff; }
+.btn-secondary, .btn-outline { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--text-main); box-shadow: none; }
+.btn-secondary:hover, .btn-outline:hover { background: var(--bg-subtle); }
+.btn-sm, .btn-pill { border-radius: 9999px; min-height: 0; padding: 10px 20px; font-size: 0.875rem; }
+
+/* ---------- Fields: 56px, hairline, 2px ink on focus ---------- */
+input, select, textarea { border-radius: 8px; border: 1px solid var(--v-hairline); background: var(--bg-card); color: var(--text-main); font-family: inherit; }
+input:not([type="checkbox"]):not([type="radio"]), select { min-height: 48px; }
+input:focus, select:focus, textarea:focus { border-color: var(--text-main); box-shadow: 0 0 0 1px var(--text-main); outline: none; }
+.error, .form-error, .field-error { color: var(--v-error); }
+
+/* ---------- Hero: ink, photography first ---------- */
+.hero, .page-hero, .page-hero-card { background-color: #222; background-image: linear-gradient(160deg, var(--hero-from), var(--hero-to)); }
+.hero-badge, .page-hero-badge { background: #fff; color: #222; border-radius: 9999px; font-weight: 600; }
+.page-hero .page-hero-title span, .page-hero-title span, .page-hero-title em { color: #fff !important; }
+
+/* ---------- Search: pill bar + Rausch orb ---------- */
+.search-card, .stays-search-card, .hotels-bar {
+  background: var(--bg-card); border: 1px solid var(--v-hairline); border-radius: 32px; box-shadow: var(--v-shadow-one);
+}
+.search-btn { background: var(--v-rausch); color: #fff; border-radius: 9999px; min-height: 48px; }
+.search-btn:hover { background: var(--v-rausch-active); }
+.region-pills button, .mmt-tab, .tab { border-radius: 9999px; background: transparent; color: var(--text-muted); border: 1px solid var(--v-hairline); font-weight: 500; }
+.region-pills .active, .mmt-tab.active, .tab.active { background: var(--text-main); color: var(--bg-main); border-color: var(--text-main); }
+:root[data-theme="dark"] .region-pills .active, :root[data-theme="dark"] .mmt-tab.active, :root[data-theme="dark"] .tab.active { color: #121212; }
+
+/* ---------- Cards: photo-first, 14px, one shadow on hover ---------- */
+.card, .hotel-card, .hs-offer, .feature-box, .place-card, .hd-similar-card, .stay-card, .addon-card {
+  background: var(--bg-card); border: 1px solid var(--v-hairline-soft); border-radius: 14px; box-shadow: none; transition: box-shadow 0.15s ease;
+}
+.card:hover, .hotel-card:hover, .hd-similar-card:hover, .stay-card:hover, .addon-card:hover, .mmt-dest-card:hover { box-shadow: var(--v-shadow-one); transform: none; }
+.card-media, .place-image-wrapper, .hotel-card-image, .hs-dest, .mmt-dest-card { border-radius: 14px; overflow: hidden; margin: 0; }
+.card-media img, .place-image-wrapper img, .hotel-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.card-badge, .card-tag, .hotel-type-tag, .tag { border-radius: 9999px; background: #fff; color: #222; font-weight: 600; font-size: 0.6875rem; padding: 4px 10px; }
+.card-price-val, .hotel-card-price, .hd-room-price, .payment-total { color: var(--text-main); font-family: var(--v-font-ui); font-weight: 600; }
+.hotel-stars, .place-rating { color: var(--text-main); } /* ratings render in ink, never gold */
+
+/* ---------- Detail + booking surfaces ---------- */
+.place-details-hero-image, .hotel-modal-hero { border-radius: 14px; overflow: hidden; }
+.place-info-card, .place-details-sidebar, .payment-card, .payment-summary-card, .dates-form-card, .stays-selection-bar {
+  background: var(--bg-card); border: 1px solid var(--v-hairline); border-radius: 14px; box-shadow: var(--v-shadow-one); padding: 24px;
+}
+.place-details-tag, .hd-tabs button { border-radius: 9999px; }
+.place-info-icon { color: var(--text-main); }
+.payment-confirm-btn, .addon-continue, .continue-places-btn { background: var(--v-rausch); color: #fff; border-radius: 8px; min-height: 48px; font-weight: 500; }
+.payment-confirm-btn:hover, .addon-continue:hover, .continue-places-btn:hover { background: var(--v-rausch-active); }
+.payment-field input, .date-field input, .dates-grid input, .dates-grid select { border: 1px solid var(--v-hairline); background: var(--bg-card); }
+.payment-total, .ds-room-total { border-top: 1px solid var(--v-hairline); }
+.payment-security-note, .payment-demo-box { background: var(--bg-subtle); border-radius: 8px; color: var(--text-main); }
+.verified, .good { color: var(--text-main); }
+
+/* ---------- Footer: light, matches canvas, hairline top ---------- */
+.footer { background: var(--bg-main); color: var(--text-muted); border-top: 1px solid var(--v-hairline); }
+.footer h3, .footer h4, .footer-brand h3, .footer-col h4 { color: var(--text-main); font-weight: 500; font-size: 1rem; }
+.footer p, .footer-brand p, .footer-bottom { color: var(--text-muted); font-size: 0.875rem; }
+.footer a, .footer-links a { color: var(--text-main); font-size: 0.875rem; }
+.footer a:hover, .footer-links a:hover { color: var(--text-main); text-decoration: underline; }
+.footer-bottom { border-top: 1px solid var(--v-hairline); color: var(--text-muted); font-size: 0.8125rem; }
+
+/* ---------- Layout rhythm ---------- */
+.section { padding-top: 64px; padding-bottom: 64px; }
+.container { max-width: 1280px; }
+
+@media (max-width: 743px) {
+  .navbar { min-height: 64px; }
+  .section { padding-top: 40px; padding-bottom: 40px; }
+}

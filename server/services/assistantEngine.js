@@ -10,7 +10,7 @@
  * booking uses, so an estimate here can never disagree with the price at checkout.
  */
 
-const { priceBooking, TAX_RATE } = require("./addonCatalog");
+const { priceBooking } = require("./addonCatalog");
 
 const MAX_QUESTION_LENGTH = 300;
 
@@ -226,7 +226,7 @@ const estimateTrip = ({ nights, people }) => {
 const estimateText = (estimate, budget) => {
   if (!estimate) return "";
 
-  let line = `Rough cost for ${estimate.adults} traveller${estimate.adults === 1 ? "" : "s"}, ${estimate.nights} night${estimate.nights === 1 ? "" : "s"}: about ${inr(estimate.total)} for a typical hotel room with breakfast and dinner, including ${Math.round(TAX_RATE * 100)}% tax. Travel to the destination is not included.`;
+  let line = `Rough cost for ${estimate.adults} traveller${estimate.adults === 1 ? "" : "s"}, ${estimate.nights} night${estimate.nights === 1 ? "" : "s"}: about ${inr(estimate.total)} for a typical hotel room with breakfast and dinner. Travel to the destination is not included.`;
 
   if (budget) {
     if (estimate.total <= budget) line += ` That fits your ${inr(budget)} budget.`;
@@ -363,7 +363,7 @@ const STATIC_ANSWERS = {
   },
   pricing: {
     text:
-      "The total is your room (per night x rooms x nights) plus any meals, local travel and activities you add, plus 5% tax. Prices are worked out on our server, so the amount you see in the price box is the amount you pay. Hotel prices on the site are typical figures for the demo.",
+      "The total is your room (per night x rooms x nights) plus any meals, local travel and activities you add. Prices are worked out on our server, so the amount you see in the price box is the amount you pay. Hotel prices on the site are typical figures for the demo.",
     suggestions: ["Plan a 3 day trip to Goa", "Cancellation policy"],
   },
   how_to_book: {

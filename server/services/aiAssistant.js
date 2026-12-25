@@ -27,7 +27,7 @@ const isEnabled = () => Boolean(process.env.ANTHROPIC_API_KEY);
 
 const factsFor = (mentions) => {
   const facts = [
-    "VOYARA rules: price = room x nights + meals + local travel + activities + 5% tax, worked out on the server.",
+    "VOYARA rules: price = room x nights + meals + local travel + activities, worked out on the server.",
     "Free cancellation: full refund if the hotel offers it and check-in is more than 24 hours away; otherwise non-refundable.",
     "Payment is a demo right now.",
   ];

@@ -65,7 +65,7 @@ const Footer = () => {
               <li><Link to="/login">{t('nav.login')}</Link></li>
               <li><Link to="/register">{t('footer.createAccount')}</Link></li>
               <li><Link to="/trips">{t('footer.manage')}</Link></li>
-              <li><Link to="/trip-builder">{t('footer.plan')}</Link></li>
+              <li><Link to="/plan">{t('footer.plan')}</Link></li>
             </ul>
           </div>
         </div>

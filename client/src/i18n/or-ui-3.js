@@ -143,7 +143,7 @@ export const orUi3 = {
   "Room and travel dates": "କୋଠରୀ ଓ ଯାତ୍ରା ତାରିଖ",
   "Room availability": "କୋଠରୀ ଉପଲବ୍ଧତା",
   "Room options": "କୋଠରୀ ବିକଳ୍ପ",
-  "Room price times rooms and nights, plus meals, local travel and activities you choose, plus 5% tax. Our server calculates it every time. Your browser only sends your choices, never a price.": "କୋଠରୀ ମୂଲ୍ୟ ଗୁଣିତ କୋଠରୀ ଓ ରାତି, ସହିତ ଆପଣ ବାଛିଥିବା ଭୋଜନ, ସ୍ଥାନୀୟ ଯାତ୍ରା ଓ କାର୍ଯ୍ୟକଳାପ, ସହିତ 5% କର। ଆମ ସର୍ଭର୍ ପ୍ରତିଥର ଏହାକୁ ହିସାବ କରେ। ଆପଣଙ୍କ ବ୍ରାଉଜର୍ କେବଳ ଆପଣଙ୍କ ପସନ୍ଦ ପଠାଏ, କେବେ ମୂଲ୍ୟ ନୁହେଁ।",
+  "Room price times rooms and nights, plus meals, local travel and activities you choose. Our server calculates it every time. Your browser only sends your choices, never a price.": "କୋଠରୀ ମୂଲ୍ୟ ଗୁଣିତ କୋଠରୀ ଓ ରାତି, ସହିତ ଆପଣ ବାଛିଥିବା ଭୋଜନ, ସ୍ଥାନୀୟ ଯାତ୍ରା ଓ କାର୍ଯ୍ୟକଳାପ। ଆମ ସର୍ଭର୍ ପ୍ରତିଥର ଏହାକୁ ହିସାବ କରେ। ଆପଣଙ୍କ ବ୍ରାଉଜର୍ କେବଳ ଆପଣଙ୍କ ପସନ୍ଦ ପଠାଏ, କେବେ ମୂଲ୍ୟ ନୁହେଁ।",
   "Room types per stay": "ପ୍ରତି ରହଣିରେ କୋଠରୀ ପ୍ରକାର",
   "Rooms": "କୋଠରୀ",
   "Rooms & Guests": "କୋଠରୀ ଓ ଅତିଥି",

@@ -961,7 +961,7 @@ const Stays = () => {
                         <span className="hotel-discount">{tx("{n}% off", { n: stay.discountPercent })}</span>
                         <del>{money(stay.originalPrice)}</del>
                         <strong>{money(stay.price)}</strong>
-                        <small>+ {money(stay.taxesPerNight)} {tx("taxes & fees")}</small>
+                        {stay.taxesPerNight > 0 && <small>+ {money(stay.taxesPerNight)} {tx("taxes & fees")}</small>}
                         <small>{tx("per night")}</small>
                       </div>
 
@@ -1126,7 +1126,7 @@ const Stays = () => {
                   <small>Per night from</small>
                   <div className="hd-book-price">
                     <strong>{money(detailStay.price)}</strong>
-                    <span>+ taxes</span>
+                    
                   </div>
                   <p className={`hd-book-policy ${detailStay.freeCancellation ? "free" : ""}`}>
                     {detailStay.freeCancellation ? tx("Free cancellation until 24 hours before check-in") : tx("Non-refundable: this property does not offer free cancellation")}
@@ -1168,7 +1168,7 @@ const Stays = () => {
 
                       <div className="hd-room-price">
                         <strong>{money(room.price)}</strong>
-                        <small>{tx("per night + taxes")}</small>
+                        <small>{tx("per night")}</small>
                         <button
                           type="button"
                           className="btn btn-primary"
@@ -1271,7 +1271,7 @@ const Stays = () => {
                         <div>
                           <strong>{tx(s.name)}</strong>
                           <StarRow count={s.stars} />
-                          <span className="hd-similar-price">{money(s.price)} <small>per night + taxes</small></span>
+                          <span className="hd-similar-price">{money(s.price)} <small>per night</small></span>
                           <span className={`hd-chip ${ratingClass(s.rating)}`}>{Number(s.rating).toFixed(1)} {s.ratingLabel}</span>
                           <button type="button" className="btn hd-similar-btn" onClick={() => openStay(s)}>
                             View details

@@ -62,7 +62,7 @@ const TripReview = () => {
   const pricing = useMemo(() => {
     const pricePerNight = Number(selectedRoom?.pricePerNight || 0);
     const roomTotal = quote ? quote.roomTotal : pricePerNight * Number(rooms) * Number(nights);
-    const taxes = quote ? quote.taxes : Math.round(roomTotal * 0.05);
+    const taxes = quote ? quote.taxes : 0;
 
     return {
       pricePerNight,
@@ -893,7 +893,7 @@ const TripReview = () => {
 
               {/* TAX */}
 
-              <div className="review-price-row">
+              {pricing.taxes > 0 && (<div className="review-price-row">
 
                 <span>
                   {tx("Taxes & Fees")}
@@ -906,7 +906,7 @@ const TripReview = () => {
                   )}
                 </strong>
 
-              </div>
+              </div>)}
 
               <div className="review-price-divider" />
 

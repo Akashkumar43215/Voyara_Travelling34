@@ -7,14 +7,14 @@ const base = { roomPricePerNight: 2500, rooms: 1, nights: 2, adults: 2, children
 
 const price = (extra = {}) => priceBooking({ ...base, ...extra });
 
-test("room only: 5% tax on the room total", () => {
+test("room only: no tax is added to the room total", () => {
   const r = price();
 
   assert.equal(r.ok, true);
   assert.equal(r.roomTotal, 5000);
   assert.equal(r.addonsTotal, 0);
-  assert.equal(r.taxes, 250);
-  assert.equal(r.totalAmount, 5250);
+  assert.equal(r.taxes, 0);
+  assert.equal(r.totalAmount, 5000);
 });
 
 test("meal prices scale with the room price and stay within limits", () => {
@@ -32,7 +32,7 @@ test("full board: children eat for half, priced per night", () => {
 
   // 1,100 per person per night x (2 adults + 1 child at half = 2.5) x 2 nights
   assert.equal(r.mealsTotal, 5500);
-  assert.equal(r.totalAmount, Math.round((5000 + 5500) * 1.05));
+  assert.equal(r.totalAmount, 5000 + 5500);
 });
 
 test("travel: AC costs more than non-AC and is charged per day and vehicle", () => {

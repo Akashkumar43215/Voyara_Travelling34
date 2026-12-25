@@ -2,7 +2,7 @@
 export const orUi4 = {
   "The requested tourist place could not be found.": "ଅନୁରୋଧ କରାଯାଇଥିବା ପର୍ଯ୍ୟଟନ ସ୍ଥାନ ମିଳିଲା ନାହିଁ।",
   "The room becomes available again and the traveler is emailed if email is set up.": "କୋଠରୀ ପୁଣି ଉପଲବ୍ଧ ହୁଏ ଏବଂ ଇମେଲ୍ ସେଟ୍ ଅପ୍ ଥିଲେ ଯାତ୍ରୀଙ୍କୁ ଇମେଲ୍ ପଠାଯାଏ।",
-  "The total is worked out by our server from the room, meals, travel, activities and a 5% tax. The price you see is the price you pay.": "ମୋଟ ରାଶି ଆମ ସର୍ଭର୍ କୋଠରୀ, ଭୋଜନ, ଯାତ୍ରା, କାର୍ଯ୍ୟକଳାପ ଓ 5% କରରୁ ହିସାବ କରେ। ଆପଣ ଯେଉଁ ମୂଲ୍ୟ ଦେଖନ୍ତି ତାହା ହିଁ ଦିଅନ୍ତି।",
+  "The total is worked out by our server from the room, meals, travel and activities. The price you see is the price you pay.": "ମୋଟ ରାଶି ଆମ ସର୍ଭର୍ କୋଠରୀ, ଭୋଜନ, ଯାତ୍ରା ଓ କାର୍ଯ୍ୟକଳାପରୁ ହିସାବ କରେ। ଆପଣ ଯେଉଁ ମୂଲ୍ୟ ଦେଖନ୍ତି ତାହା ହିଁ ଦିଅନ୍ତି।",
   "Thermal innerwear, fleece windbreaker, UV sunglasses, SPF 50 sunscreen, hydration salts, and portable oxygen canister for Khardung La.": "ଥର୍ମାଲ୍ ଭିତର ବସ୍ତ୍ର, ଫ୍ଲିସ୍ ୱିଣ୍ଡବ୍ରେକର୍, UV ଚଷମା, SPF 50 ସନସ୍କ୍ରିନ୍, ହାଇଡ୍ରେସନ୍ ଲୁଣ ଏବଂ ଖରଦୁଙ୍ଗ ଲା ପାଇଁ ବହନୀୟ ଅମ୍ଳଜାନ ସିଲିଣ୍ଡର୍।",
   "These are real places from the map data. The fee shown is an indicative entry or guide fee, so confirm the exact price on the day.": "ଏଗୁଡ଼ିକ ମାନଚିତ୍ର ତଥ୍ୟରୁ ପ୍ରକୃତ ସ୍ଥାନ। ଦେଖାଯାଇଥିବା ଶୁଳ୍କ ଏକ ସୂଚକ ପ୍ରବେଶ କିମ୍ବା ଗାଇଡ୍ ଶୁଳ୍କ, ତେଣୁ ସେଦିନ ସଠିକ୍ ମୂଲ୍ୟ ନିଶ୍ଚିତ କରନ୍ତୁ।",
   "These facilities are typical for this kind of property. Confirm with the hotel before you travel.": "ଏହି ପ୍ରକାର ସମ୍ପତ୍ତି ପାଇଁ ଏହି ସୁବିଧା ସାଧାରଣ। ଯାତ୍ରା ପୂର୍ବରୁ ହୋଟେଲ୍ ସହ ନିଶ୍ଚିତ କରନ୍ତୁ।",

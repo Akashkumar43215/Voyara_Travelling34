@@ -87,14 +87,14 @@ test("API integration", { skip }, async (t) => {
     const created = await book(room, { pricing: { totalAmount: 1 }, totalAmount: 1 });
 
     assert.equal(created.status, 201);
-    assert.equal(created.json.data.pricing.totalAmount, 5250);
+    assert.equal(created.json.data.pricing.totalAmount, 5000);
   });
 
   await t.test("nights come from the dates, past dates and bad numbers are refused", async () => {
     const room = await makeRoom(5);
 
     const stretched = await book(room, { checkIn: "2030-03-01", checkOut: "2030-03-03", nights: 50 });
-    assert.equal(stretched.json.data.pricing.totalAmount, 5250);
+    assert.equal(stretched.json.data.pricing.totalAmount, 5000);
     assert.equal(stretched.json.data.nights, 2);
 
     for (const bad of [{ checkIn: "2020-04-01", checkOut: "2020-04-03" }, { adults: 1.5 }, { rooms: -1 }, { destination: "Goa" }]) {
@@ -112,7 +112,7 @@ test("API integration", { skip }, async (t) => {
     const first = await stop("2031-02-01", "2031-02-03");
     assert.equal(first.status, 201);
     assert.equal(first.json.data.tripId, trip);
-    assert.equal(first.json.data.pricing.totalAmount, 5250, "each stop is priced on its own");
+    assert.equal(first.json.data.pricing.totalAmount, 5000, "each stop is priced on its own");
 
     assert.equal((await stop("2031-02-03", "2031-02-05")).status, 201, "starts the day the first stop ends");
     assert.equal((await stop("2031-02-02", "2031-02-04")).status, 409, "overlaps the first stop");
@@ -227,7 +227,7 @@ test("API integration", { skip }, async (t) => {
     const cancelled = await call("PATCH", `/api/admin/bookings/${paid._id}/cancel`, { refund: true, reason: "hotel closed" }, admin);
     assert.equal(cancelled.status, 200);
     assert.equal(cancelled.json.data.paymentStatus, "refunded");
-    assert.equal(cancelled.json.data.cancellation.refundAmount, 5250);
+    assert.equal(cancelled.json.data.cancellation.refundAmount, 5000);
     assert.equal(cancelled.json.data.cancellation.cancelledBy, "admin");
     assert.equal((await call("PATCH", `/api/admin/bookings/${paid._id}/cancel`, { refund: true }, admin)).status, 400, "no second refund");
 
@@ -250,8 +250,8 @@ test("API integration", { skip }, async (t) => {
     assert.equal(days.json.data.length, 30);
     assert.equal(months.json.data.length, 12);
     // only ann's earlier paid booking counts: the other paid one was refunded
-    assert.equal(days.json.data.reduce((sum, p) => sum + p.revenue, 0), 5250);
-    assert.equal(months.json.data.reduce((sum, p) => sum + p.revenue, 0), 5250);
+    assert.equal(days.json.data.reduce((sum, p) => sum + p.revenue, 0), 5000);
+    assert.equal(months.json.data.reduce((sum, p) => sum + p.revenue, 0), 5000);
   });
 
   await t.test("changing dates: re-priced, checked, owner only, and a paid booking keeps its total", async () => {

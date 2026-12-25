@@ -1,10 +1,9 @@
 import React, { Suspense, lazy } from "react";
-import { Routes, Route, Link, useLocation } from "react-router-dom";
+import { Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
 import Skeleton from "./components/Skeleton";
 import { EmptyState } from "./components/StateMessage";
 
 import Navbar from "./components/Navbar";
-import TripCartBar from "./components/TripCartBar";
 import AnnouncementBar from "./components/AnnouncementBar";
 import Footer from "./components/Footer";
 import RequireLogin from "./components/RequireLogin";
@@ -33,9 +32,7 @@ const Availability = lazy(() => import("./pages/Availability"));
 const MealsFacilities = lazy(() => import("./pages/MealsFacilities"));
 const TravelActivities = lazy(() => import("./pages/TravelActivities"));
 const TripBuilder = lazy(() => import("./pages/TripBuilder"));
-const TripCheckout = lazy(() => import("./pages/TripCheckout"));
-const BookingDetails = lazy(() => import("./pages/BookingDetails"));
-const TripReview = lazy(() => import("./pages/TripReview"));
+const TripPlanner = lazy(() => import("./pages/TripPlanner"));
 const Payment = lazy(() => import("./pages/Payment"));
 const TripConfirmation = lazy(() => import("./pages/TripConfirmation"));
 const MyTrips = lazy(() => import("./pages/MyTrips"));
@@ -79,7 +76,6 @@ function App() {
 
       <div className="app-layout">
         <AnnouncementBar />
-        <TripCartBar />
         <Navbar />
 
         <main className="main-content">
@@ -108,9 +104,11 @@ function App() {
                 <Route path="/trip-builder" element={<TripBuilder />} />
 
                 {/* Book: needs an account */}
-                <Route path="/trip-checkout" element={guarded(<TripCheckout />)} />
-                <Route path="/booking-details" element={guarded(<BookingDetails />)} />
-                <Route path="/trip-review" element={guarded(<TripReview />)} />
+                <Route path="/plan" element={guarded(<TripPlanner />)} />
+                {/* the old city-by-city checkout now lives inside the trip planner */}
+                {["/trip-checkout", "/booking-details", "/trip-review"].map((path) => (
+                  <Route key={path} path={path} element={<Navigate to="/plan" replace />} />
+                ))}
                 <Route path="/payment" element={guarded(<Payment />)} />
                 <Route path="/trip-confirmation" element={<TripConfirmation />} />
 

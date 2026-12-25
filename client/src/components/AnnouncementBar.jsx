@@ -10,7 +10,7 @@ const KEY = "voyara_banner_closed";
 const MESSAGES = [
   { text: "Plan your India trip across 36 states and union territories", short: "36 states and UTs to explore", cta: "Explore destinations", to: "/state-region" },
   { text: "Pick the places you want to see first, then book stays right next to them", short: "Book stays next to your places", cta: "Find stays", to: "/stays" },
-  { text: "Stay, meals, local travel and activities in one booking", short: "Stay, meals and travel in one trip", cta: "Plan a trip", to: "/trip-builder" },
+  { text: "Stay, meals, local travel and activities in one booking", short: "Stay, meals and travel in one trip", cta: "Plan a trip", to: "/plan" },
 ];
 
 const ROTATE_MS = 5000;

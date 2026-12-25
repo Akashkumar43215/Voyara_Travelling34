@@ -37,7 +37,7 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: "One price you can trust",
-    text: "The total is worked out by our server from the room, meals, travel, activities and a 5% tax. The price you see is the price you pay.",
+    text: "The total is worked out by our server from the room, meals, travel and activities. The price you see is the price you pay.",
   },
   {
     icon: BadgeCheck,
@@ -72,7 +72,7 @@ const FAQ = [
   },
   {
     q: "How is my total worked out?",
-    a: "Room price times rooms and nights, plus meals, local travel and activities you choose, plus 5% tax. Our server calculates it every time. Your browser only sends your choices, never a price.",
+    a: "Room price times rooms and nights, plus meals, local travel and activities you choose. Our server calculates it every time. Your browser only sends your choices, never a price.",
   },
   {
     q: "How does cancellation work?",
